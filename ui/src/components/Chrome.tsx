@@ -23,9 +23,14 @@ export function TopBar({ health, onPolicy }: { health: Health | undefined; onPol
       </span>
       <span className="topbar-sub">on call for Flagsmith experiments</span>
       <span className="faint mono small">env {health?.env_key ?? "n/a"}</span>
+      {health?.replay && (
+        <span className="replay-tag" title={health.replay.note}>
+          Replay of a recorded run, {new Date(health.replay.recorded_at).toLocaleString([], { hour12: false })}: not live
+        </span>
+      )}
       <span className="spacer" />
-      {dot(health ? health.flagsmith === "ok" : undefined, "Flagsmith", health?.flagsmith ?? "checking")}
-      {dot(health ? health.mcp === "ok" : undefined, "MCP", health?.mcp ?? "checking")}
+      {!health?.replay && dot(health ? health.flagsmith === "ok" : undefined, "Flagsmith", health?.flagsmith ?? "checking")}
+      {!health?.replay && dot(health ? health.mcp === "ok" : undefined, "MCP", health?.mcp ?? "checking")}
       {health?.actions && (
         <span
           className={`agent-controls ${health.actions.enabled ? "on" : "off"}`}

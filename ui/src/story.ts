@@ -52,6 +52,7 @@ export function rowSummary(e: Experiment): string {
   }
   switch (e.decision.verdict) {
     case "invalid":
+      if (e.decision.fired_rule.id === "srm_unavailable") return best ? `reads ${fmtPct(best.chance)}, split never checked` : "split never checked";
       return best ? `reads ${fmtPct(best.chance)}, but the split is broken` : "the split is broken";
     case "insufficient_data":
       return "not enough users yet";

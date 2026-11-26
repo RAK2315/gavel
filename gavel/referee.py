@@ -14,10 +14,11 @@ from mcp.server.mcpserver import MCPServer
 
 from gavel import config, times
 from gavel.executor import plan_calls
-from gavel.flagsmith import reads
+from gavel.flagsmith import admin, reads
 from gavel.policy.engine import Snapshot
 from gavel.policy.engine import evaluate as decide
 from gavel.policy.schema import load_compiled
+from gavel.policy.setup_check import check_setup, weights_by_key
 from gavel.store import Store
 
 REFUSALS = ("invalid", "insufficient_data")
@@ -40,6 +41,8 @@ async def _evaluate(experiment_id: int | None, flag: str | None) -> dict:
         exp = await reader.experiment(env, match["id"])
         results = await reader.results(env, match["id"])
         exposures = await reader.exposures(env, match["id"])
+    weights = weights_by_key(exp, await admin.default_weights(settings.api_url, settings.org_api_key, env,
+                                                              exp["feature"]["id"])) if exp["status"] == "running" else None
     policy = load_compiled()
     decision = decide(Snapshot(exp, results, exposures), policy, times.now())
     actionable = decision["recommendation"] in ("ship", "rollback", "stop_inconclusive")
@@ -63,7 +66,8 @@ async def _evaluate(experiment_id: int | None, flag: str | None) -> dict:
         "may_ship": False,
         "instruction": instruction, "fired_rule": decision["fired_rule"], "checks": decision["checks"],
         "evidence": decision["evidence"], "results_as_of": (results or {}).get("as_of"),
-        "planned_calls": plan_calls(env, exp, decision) if actionable else [],
+        "planned_calls": plan_calls(env, exp, decision, settings.project_id) if actionable else [],
+        "setup": check_setup(exp, weights, settings.project_id, env),
         "open_proposal_id": proposal["id"] if proposal else None,
         "source": f"{reads.RESULTS_SOURCE}, {reads.EXPOSURES_SOURCE}; verdict by GAVEL's policy engine, no model",
     }

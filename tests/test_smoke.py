@@ -23,6 +23,7 @@ EXPECTED = {
     "onboarding_tooltip": {"insufficient_data"},
     "search_ranking": {"inconclusive"},
     "exit_popup": {"losing"},
+    "signup_form": {"invalid"},  # default weights left at 0: SRM null, refused, setup check names the fix
 }
 
 
@@ -48,6 +49,11 @@ def test_reset_then_a_watch_tick_reaches_each_verdict_and_an_approved_rollback_l
         assert set(verdicts) == set(EXPECTED)
         for flag, allowed in EXPECTED.items():
             assert verdicts[flag] in allowed, f"{flag}: {verdicts[flag]}"
+
+        signup = next(r for r in watcher.state["experiments"] if r["experiment"]["feature"]["name"] == "signup_form")
+        assert signup["decision"]["fired_rule"]["id"] == "srm_unavailable"
+        assert [s["check"] for s in signup["setup"]] == ["zeroed_defaults"]
+        assert "--weight three_fields=50" in signup["setup"][0]["fix"]
 
         store = watcher.store
         popup = next(r["experiment"] for r in watcher.state["experiments"] if r["experiment"]["feature"]["name"] == "exit_popup")

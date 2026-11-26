@@ -53,3 +53,23 @@ The done state shows the decision log's own timestamps for the run: approval, co
 ## Check trace
 
 Every decision now carries `checks`: one entry per policy check in the order the engine runs them (split, quarantine, floors, guardrails, primary, duration). Each is `ok`, `decided`, `unknown`, `skipped` or `not_reached`, with a one-line detail. The console draws it as "How GAVEL decided", so a reader sees what passed before the deciding check and what was never looked at.
+
+## Setup check (`gavel/policy/setup_check.py`, `gavel/flagsmith/admin.py`)
+
+Each tick GAVEL reads the flag's default variant weights through the Admin API. If an experiment is running at a 100% rollout and those weights are all 0, Flagsmith's split check cannot run, so the console names the cause and shows the exact `flagsmith flag update --weight` command that fixes it. GAVEL never runs it; for a partial rollout it offers no command, because that would change what everyone outside the experiment sees.
+
+## Undo plan (`gavel/executor.py`, `undo_plan`)
+
+Every planned step carries how a person reverses it: the weights command that serves the experiment's split again after `complete/`, and "close the PR without merging" for the cleanup. It is shown on the approval card before approving and on the done state after, and never run by GAVEL.
+
+## Approving from GitHub (`gavel/github_approvals.py`)
+
+A loop in gavel-api mirrors each open proposal as an issue on the demo repo, reads new comments every few seconds, and passes a `/approve` from a listed GitHub login to the same function the console button calls, so the off switch and the open-or-failed check apply unchanged. When the proposal settles it posts the result back and closes the issue. It uses the gh CLI and is off unless `GAVEL_GITHUB_APPROVERS` and `DEMO_APP_REMOTE` are set.
+
+## Command line (`gavel/cli.py`)
+
+A thin client of gavel-api: `status`, `explain`, `approve`, `log`. `--json` returns only the fields an agent needs, and `explain` exits 0, 10 or 20 for a ready proposal, a wait, or a refusal.
+
+## Judge replay (`gavel/replay.py`, `scripts/record_replay.py`)
+
+The recorder saves every gavel-api response the console reads, once with a proposal open and once after the real approval. The replay server serves those files with a "not live" label in the top bar; Approve switches to the recorded outcome and every other write is refused. Nothing in replay talks to Flagsmith or GitHub.

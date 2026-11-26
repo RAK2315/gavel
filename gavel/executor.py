@@ -19,6 +19,7 @@ from gavel import pr_writer, times
 from gavel.config import Settings
 from gavel.flagsmith import reads, switch
 from gavel.flagsmith.writes import Writer, experiment_path
+from gavel.policy.setup_check import rollout_split, weight_command
 from gavel.store import Store
 
 log = logging.getLogger("gavel.executor")
@@ -36,16 +37,30 @@ def complete_body(experiment: dict, keep: str) -> dict:
     return {"rollout_decision": "variant", "rollout_variant": option}
 
 
-def plan_calls(env_key: str, experiment: dict, decision: dict) -> list[dict]:
+def undo_plan(experiment: dict, project_id: str, env_key: str) -> dict:
+    """How a person reverses each step. Shown before approval and after the run; GAVEL never runs any of it."""
+    flag = experiment["feature"]["name"]
+    split = rollout_split(experiment)
+    complete = {"what": "Completing cannot be reopened. To serve the experiment's split again, set the flag's "
+                        "default weights back to it:", "cli": weight_command(flag, split, project_id, env_key)} if split \
+        else {"what": "Completing cannot be reopened. Set the flag's default weights in Flagsmith to the split you want.",
+              "cli": None}
+    return {"complete": complete,
+            "pr": {"what": "Close the cleanup pull request without merging. Nothing reaches main until someone merges it.",
+                   "cli": None}}
+
+
+def plan_calls(env_key: str, experiment: dict, decision: dict, project_id: str = "") -> list[dict]:
     keep = decision["winner_key"]
     flag = experiment["feature"]["name"]
     losers = [a for a in ["control", *(o["key"] for o in experiment["feature"]["multivariate_options"])] if a != keep]
     root = experiment_path(env_key, experiment["id"])
+    undo = undo_plan(experiment, project_id, env_key)
     return [
         {"step": "complete", "kind": "flagsmith", "method": "POST", "path": f"{root}/complete/",
-         "body": complete_body(experiment, keep)},
+         "body": complete_body(experiment, keep), "undo": undo["complete"]},
         {"step": "pr", "kind": "git", "method": "GIT", "path": "demo-app",
-         "body": {"flag": flag, "keep": keep, "delete": losers}},
+         "body": {"flag": flag, "keep": keep, "delete": losers}, "undo": undo["pr"]},
     ]
 
 

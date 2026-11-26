@@ -22,6 +22,7 @@ class Settings:
     db_path: Path
     tick_seconds: float
     crash_after: str
+    github_approvers: tuple[str, ...] = ()
 
 
 def load() -> Settings:
@@ -47,4 +48,6 @@ def load() -> Settings:
         db_path=path("GAVEL_DB_PATH", "data/gavel.db"),
         tick_seconds=float(get("GAVEL_TICK_SECONDS", "5")),
         crash_after=get("GAVEL_CRASH_AFTER"),
+        github_approvers=tuple(a.strip().lstrip("@").lower() for a in get("GAVEL_GITHUB_APPROVERS").split(",")
+                               if a.strip()),
     )

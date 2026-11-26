@@ -167,6 +167,12 @@ export function ApprovalCard({ e, onClose }: { e: Experiment; onClose: () => voi
                         branch {c.branch}: delete {(c.body as { delete: string[] }).delete.join(", ")}, keep {(c.body as { keep: string }).keep}
                       </div>
                     )}
+                    {c.undo && (
+                      <div className="undo-line small">
+                        <span className="faint">To reverse, GAVEL does not run this:</span> {c.undo.what}
+                        {c.undo.cli && <code className="undo-cli">{c.undo.cli}</code>}
+                      </div>
+                    )}
                   </li>
                 ))}
               </ol>
@@ -196,6 +202,15 @@ export function ApprovalCard({ e, onClose }: { e: Experiment; onClose: () => voi
               Reject
             </button>
           </div>
+          {proposal?.github && (
+            <div className="gh-approve small">
+              Or approve from GitHub: comment <code>/approve</code> on{" "}
+              <a href={proposal.github.url} target="_blank" rel="noreferrer" className="mono">
+                issue #{proposal.github.number}
+              </a>{" "}
+              (allowed: {proposal.github.approvers.map((a) => "@" + a).join(", ")}). Same gate, and the log records the GitHub login.
+            </div>
+          )}
           {actionsOff && actions && (
             <div className="error-text">
               GAVEL's actions are off in Flagsmith ({actions.detail}). Turn {actions.flag} on in the "gavel control" environment to approve.

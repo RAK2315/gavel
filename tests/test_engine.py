@@ -10,6 +10,7 @@ import pytest
 
 from gavel.policy.engine import Snapshot, evaluate
 from gavel.policy.schema import load_compiled
+from gavel.policy.setup_check import check_setup
 
 FIX = Path(__file__).parent / "fixtures"
 POLICY = load_compiled()
@@ -251,3 +252,38 @@ def test_checks_for_inconclusive_reach_duration():
     t = trace(evaluate(snap("search_ranking"), POLICY, NOW))
     assert t["primary"] == "ok"
     assert t["duration"] == "ok"
+
+
+def _running(rollout_pct: float = 100.0) -> dict:
+    exp = copy.deepcopy(snap("checkout_cta").experiment)
+    exp["experiment_rollout"]["rollout_percentage"] = rollout_pct
+    return exp
+
+
+def test_setup_check_spots_zeroed_defaults_and_gives_the_exact_fix():
+    items = check_setup(_running(), {"bold": 0.0, "subtle": 0.0}, "4", "ENV")
+    assert [i["check"] for i in items] == ["zeroed_defaults"]
+    assert items[0]["fix"] == ("flagsmith flag update checkout_cta --project 4 --environment ENV "
+                               "--weight bold=33 --weight subtle=33 --yes")
+    assert items[0]["finding"] == "1" and items[0]["fix_run_by_gavel"] is False
+
+
+def test_setup_check_offers_no_fix_when_the_rollout_is_partial():
+    items = check_setup(_running(50.0), {"bold": 0.0, "subtle": 0.0}, "4", "ENV")
+    assert [(i["check"], i["fix"]) for i in items] == [("zeroed_defaults_partial", None)]
+
+
+def test_setup_check_is_quiet_when_defaults_match_or_cannot_be_read():
+    assert check_setup(_running(), {"bold": 33.0, "subtle": 33.0}, "4", "ENV") == []
+    assert check_setup(_running(), None, "4", "ENV") == []
+
+
+def test_setup_check_warns_that_final_results_lose_the_split_check():
+    exp = {**_running(), "status": "completed", "experiment_rollout": None}
+    assert [i["check"] for i in check_setup(exp, None, "4", "ENV")] == ["final_srm"]
+
+
+def test_setup_check_flags_a_missing_primary_metric():
+    exp = _running()
+    exp["metrics"] = [{**exp["metrics"][0], "expected_direction": "not_increase"}]
+    assert "no_primary_metric" in [i["check"] for i in check_setup(exp, {"bold": 33.0, "subtle": 33.0}, "4", "ENV")]

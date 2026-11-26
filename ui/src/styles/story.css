@@ -255,3 +255,69 @@
   color: var(--muted);
   line-height: 1.5;
 }
+
+.setup-notes {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--hairline-strong);
+  border-left: 3px solid var(--invalid);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.setup-title {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.setup-item + .setup-item {
+  margin-top: 8px;
+}
+.setup-fix {
+  margin-top: 6px;
+}
+.undo-cli {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--raised);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.undo-line {
+  margin-top: 6px;
+  line-height: 1.45;
+}
+.undo-panel {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  font-size: 14px;
+}
+.undo-panel ol {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+.gh-approve {
+  margin-top: 8px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.replay-tag {
+  padding: 3px 10px;
+  border: 1px solid var(--insufficient);
+  border-radius: 999px;
+  color: var(--insufficient);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}

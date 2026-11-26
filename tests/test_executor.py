@@ -2,6 +2,7 @@
 a crash is finished exactly once, and the cleanup diff deletes exactly the losing code."""
 
 import asyncio
+import json
 from contextlib import asynccontextmanager
 from dataclasses import replace
 
@@ -11,6 +12,7 @@ from gavel import config, pr_writer
 from gavel.executor import FLAGSMITH_WRITE_STEPS, Executor, approval_is_live, plan_calls
 from gavel.flagsmith.switch import ActionsState
 from gavel.flagsmith.types import CompleteOutcome
+from gavel.github_approvals import GitHubApprovals, parse_command, repo_of
 from gavel.store import Store
 
 ENV = "ENV"
@@ -97,6 +99,18 @@ def test_planned_calls_are_one_flagsmith_write_and_one_git_step():
     assert [(c["step"], c["kind"]) for c in calls] == [("complete", "flagsmith"), ("pr", "git")]
     assert calls[0]["body"] == {"rollout_decision": "variant", "rollout_variant": 71}
     assert [c["step"] for c in calls if c["kind"] == "flagsmith"] == list(FLAGSMITH_WRITE_STEPS)
+
+
+def test_every_planned_step_says_how_a_person_reverses_it():
+    exp = {**EXPERIMENT, "experiment_rollout": {"rollout_percentage": 100, "multivariate_feature_state_values": [
+        {"multivariate_feature_option": 71, "percentage_allocation": 33.0},
+        {"multivariate_feature_option": 72, "percentage_allocation": 33.0}]}}
+    calls = plan_calls(ENV, exp, DECISION, project_id="4")
+    assert calls[0]["undo"]["cli"] == ("flagsmith flag update checkout_cta --project 4 --environment ENV "
+                                       "--weight bold=33 --weight minimal=33 --yes")
+    assert "without merging" in calls[1]["undo"]["what"] and calls[1]["undo"]["cli"] is None
+    # Without the experiment's split there is no command to show, never a guessed one.
+    assert plan_calls(ENV, EXPERIMENT, DECISION)[0]["undo"]["cli"] is None
 
 
 def test_keeping_control_completes_with_a_control_decision():
@@ -247,3 +261,88 @@ def test_local_mode_writes_a_patch_and_runs_no_git(tmp_path, monkeypatch):
     assert out["branch"] == "gavel/checkout_cta-keep-bold-p12" and out["pushed"] is False
     assert (tmp_path / "patches" / "gavel_checkout_cta-keep-bold-p12.patch").read_text(encoding="utf-8") == out["diff"]
     assert not (tmp_path / "app").exists()
+
+
+class FakeGitHub:
+    """Stands in for the gh CLI: records every call and serves the issue's comments."""
+
+    def __init__(self):
+        self.calls: list[tuple] = []
+        self.comments: list[dict] = []
+
+    def __call__(self, *args):
+        self.calls.append(args)
+        if args[:2] == ("issue", "create"):
+            return "https://github.com/me/storefront/issues/12\n"
+        if args[0] == "api":
+            return json.dumps(self.comments)
+        return ""
+
+    def say(self, login, body):
+        self.comments.append({"id": len(self.comments) + 100, "user": {"login": login}, "body": body,
+                              "html_url": f"https://github.com/me/storefront/issues/12#c{len(self.comments)}"})
+
+
+@pytest.fixture
+def gh_world(tmp_path):
+    store = Store(tmp_path / "gavel.db")
+    obs = store.add_observation(ENV, 7, {"payload": {}}, {"payload": {}})
+    pid = store.add_proposal(ENV, 7, obs, DECISION, plan_calls(ENV, EXPERIMENT, DECISION), "hash")
+    settings = replace(config.load(), env_key=ENV, demo_app_remote="https://github.com/me/storefront.git",
+                       github_approvers=("rak2315",))
+    approvals = []
+
+    def approve_fn(proposal_id, actor, payload):
+        approvals.append((proposal_id, actor, payload))
+        return store.set_proposal_status(proposal_id, "approved", expect=("open", "failed")), "ok"
+
+    gh = FakeGitHub()
+    bot = GitHubApprovals(store, lambda: settings, approve_fn, lambda *a: (False, "no"), lambda p: "checkout_cta", gh=gh)
+    return {"store": store, "pid": pid, "gh": gh, "bot": bot, "approvals": approvals}
+
+
+def test_github_commands_are_only_slash_commands_on_the_first_line():
+    assert parse_command("/approve") == ("approve", "")
+    assert parse_command("  \n/Reject not enough data") == ("reject", "not enough data")
+    assert parse_command("looks good, /approve") is None
+    assert parse_command("/approved") is None
+    assert repo_of("https://github.com/me/storefront.git") == "me/storefront"
+
+
+def test_each_proposal_gets_one_issue_showing_the_exact_calls(gh_world):
+    gh_world["bot"].tick()
+    gh_world["bot"].tick()
+    creates = [c for c in gh_world["gh"].calls if c[:2] == ("issue", "create")]
+    assert len(creates) == 1
+    body = creates[0][creates[0].index("--body") + 1]
+    assert '"rollout_decision": "variant", "rollout_variant": 71' in body and "@rak2315" in body
+
+
+def test_only_an_allowed_github_login_can_approve_and_only_once(gh_world):
+    w = gh_world
+    w["bot"].tick()
+    w["gh"].say("stranger", "/approve")
+    w["bot"].tick()
+    assert w["approvals"] == [] and w["store"].proposal(w["pid"])["status"] == "open"
+    w["gh"].say("RAK2315", "/approve")
+    w["bot"].tick()
+    w["bot"].tick()
+    assert [(a[1], a[2]["via"]) for a in w["approvals"]] == [("@RAK2315 (GitHub)", "github")]
+    assert w["store"].proposal(w["pid"])["status"] == "approved"
+
+
+def test_a_settled_proposal_is_reported_and_its_issue_closed(gh_world):
+    w = gh_world
+    w["bot"].tick()
+    w["store"].set_proposal_status(w["pid"], "rejected")
+    w["store"].log("rejected", {}, actor="Sam", proposal_id=w["pid"], env_key=ENV, experiment_id=7)
+    w["bot"].tick()
+    assert ("issue", "close", "12", "-R", "me/storefront") in w["gh"].calls
+    assert w["store"].open_github_issues() == []
+
+
+def test_github_approval_is_off_without_an_approver_list(gh_world):
+    w = gh_world
+    w["bot"].settings_loader = lambda: replace(config.load(), github_approvers=())
+    w["bot"].tick()
+    assert w["gh"].calls == []

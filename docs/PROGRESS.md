@@ -13,3 +13,12 @@ Status key: [x] done, [?] waiting on the owner
 - [x] 9. Two issues drafted in docs/upstream-issues/, filed with the owner's approval.
 - [x] 10. Referee MCP tool gavel/referee.py, skill skills/gavel-referee/SKILL.md, one recorded Claude Code run in evidence/referee-run/.
 - [x] 11. Video script in docs/DEMO.md, 2:50 to 3:00. [?] Voice-over needs the ElevenLabs key.
+
+Upgrades after the competitor check:
+- [x] docs/VERIFICATION.md: every Flagsmith call and where its real response is recorded.
+- [x] Undo plan on every planned step: approval card, done state, GitHub issue.
+- [x] Setup check: weights at 0 named with the exact fix; sixth scenario signup_form; fix verified once (evidence/setup-fix-signup_form.md).
+- [x] Approve from GitHub: issue per proposal, /approve from listed logins, same gate; real run issue #4, PR #5.
+- [x] CLI: gavel.cli status, explain, approve, log, with --json and exit codes.
+- [x] Judge replay: make judge, recorded frames in evidence/replay/.
+- [?] Video, plus a GIF at the top of the README (owner records).

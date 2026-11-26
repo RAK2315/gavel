@@ -22,17 +22,19 @@ A failed hero take costs one reset plus the 5-minute refresh limit. Segments 1, 
 - **Cut to the UI:** `pricing_banner` in the console.
 - **Voice:** "This experiment reads ninety-seven percent chance to win. Flagsmith's new completion dialog would pre-select it. But on this release, Flagsmith's own check that the traffic split is healthy comes back empty for an experiment set up the usual way. So nothing has checked the split this winner came from."
 
-### 2. GAVEL refuses (0:22 to 0:40)
+### 2. GAVEL refuses, twice (0:22 to 0:48)
 - **Screen:** the refusal panel. Spotlight the two numbers side by side, then the "No Approve button exists for a refusal" line, then the check trace with the split check marked "decided here".
-- **Voice:** "GAVEL is that check. Here the split check runs, and fails: p is [1.5e-10]. The simulated control arm drops thirty-five percent of its exposure events. So GAVEL refuses. There is no approve button for a refusal. It is not a proposal you can wave through."
+- **Voice:** "GAVEL is that check. Here the split check runs, and fails: p is [3.5e-5]. The simulated control arm drops thirty-five percent of its exposure events. So GAVEL refuses. There is no approve button for a refusal."
+- **Screen:** select `signup_form`. Spotlight "split never checked", then the setup check box and its command.
+- **Voice:** "This one was set up the usual way, so Flagsmith never checked its split at all. GAVEL refuses that too, says why, and shows the one command that fixes it. It never runs it for you."
 
-### 3. The real winner, shipped with restraint (0:40 to 1:20)
+### 3. The real winner, approved where you work (0:48 to 1:20)
 - **Screen:** select `checkout_cta`. Wait for the countdown. At the refresh, the chip turns `winning` and the approval card docks on the right. The centre shows only the evidence.
-- **Voice, while waiting:** "When the data is sound, GAVEL proposes. The policy is written in plain English: ship at ninety-five percent."
+- **Voice, while waiting:** "When the data is sound, GAVEL proposes."
 - **Voice, at the card:** "Bold now reads [96.8] percent. The card shows the rule that fired, the safety checks that passed first, and the one Flagsmith call it will make: complete, with bold as the rollout decision."
-- **Action:** type a name, press Approve.
+- **Action:** split screen with the GitHub issue GAVEL opened for this proposal (same calls, plus how to reverse each). Comment `/approve`. Within a few seconds the console shows "Approved by @<login> (GitHub)". Fallback if GitHub is slow: type a name and press Approve in the console.
 - **Point at:** the split bar flipping to 100% bold; the decision log filling with intent, called and verified rows; the cleanup PR link, then the PR itself on GitHub in `gavel-demo-storefront`.
-- **Voice:** "One named approval. The winner goes to every user, the experiment closes, and the losing code is deleted."
+- **Voice:** "One approval, from GitHub, by a login GitHub has verified. The winner goes to every user, the experiment closes, and the losing code is deleted."
 
 ### 4. Not enough data (1:20 to 1:33)
 - **Screen:** select `onboarding_tooltip`. Spotlight the per-variant users column.

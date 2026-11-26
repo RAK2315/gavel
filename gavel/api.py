@@ -16,6 +16,7 @@ from gavel.flagsmith import switch
 from gavel.flagsmith.reads import EXPOSURES_SOURCE, RESULTS_SOURCE
 from gavel.flagsmith.refresh import next_allowed
 from gavel.flagsmith.writes import Writer
+from gavel.github_approvals import GitHubApprovals
 from gavel.policy import templates
 from gavel.policy.schema import POLICY_MD, load_compiled
 from gavel.store import Store
@@ -25,23 +26,50 @@ from sim.scenarios import SCENARIOS
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 UI_DIST = config.ROOT / "ui" / "dist"
+GITHUB_POLL_SECONDS = 4
 
 store = Store(config.load().db_path)
 watcher = Watcher(store, config.load)
 executor = Executor(store, config.load)
 _tasks: set[asyncio.Task] = set()
+_main_loop: list[asyncio.AbstractEventLoop] = []
 
 
 def _spawn(coro) -> None:
-    task = asyncio.get_running_loop().create_task(coro)
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        # Called from the GitHub poller's worker thread: hand the run to the server's event loop.
+        asyncio.run_coroutine_threadsafe(coro, _main_loop[0])
+        return
+    task = loop.create_task(coro)
     _tasks.add(task)
     task.add_done_callback(_tasks.discard)
 
 
+def _flag_of(p: dict) -> str:
+    row = next((r for r in watcher.state["experiments"] if r["experiment"]["id"] == p["experiment_id"]), None)
+    return row["experiment"]["feature"]["name"] if row else next(
+        (c["body"]["flag"] for c in p["planned_calls"] if c["step"] == "pr"), f"experiment {p['experiment_id']}")
+
+
+async def github_loop() -> None:
+    gh = GitHubApprovals(store, config.load, lambda *a: approve_proposal(*a), lambda *a: reject_proposal(*a), _flag_of,
+                         simulated=lambda flag: flag in SCENARIOS)
+    while True:
+        try:
+            await asyncio.to_thread(gh.tick)
+        except Exception:
+            logging.getLogger("gavel.github").exception("GitHub approvals tick failed")
+        await asyncio.sleep(GITHUB_POLL_SECONDS)
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    _main_loop.append(asyncio.get_running_loop())
     _spawn(executor.reconcile())
     _spawn(watcher.run_forever())
+    _spawn(github_loop())
     yield
 
 
@@ -74,6 +102,12 @@ def _inference(results: dict | None, metric_id) -> list[dict]:
 def _approver(proposal_id: int) -> str | None:
     rows = store.log_rows(proposal_id=proposal_id)
     return next((r["actor"] for r in reversed(rows) if r["kind"] in ("approved", "rejected")), None)
+
+
+def _github(proposal_id: int) -> dict | None:
+    issue = store.github_issue(proposal_id)
+    s = config.load()
+    return {"url": issue["url"], "number": issue["number"], "approvers": list(s.github_approvers)} if issue else None
 
 
 def _cleanup_pr(proposal_id: int) -> dict | None:
@@ -166,6 +200,7 @@ async def experiments():
             "id": exp["id"], "name": exp["name"], "hypothesis": exp.get("hypothesis"), "flag": exp["feature"]["name"],
             "status": exp["status"], "started_at": exp.get("started_at"), "ended_at": exp.get("ended_at"),
             "variants": variants, "latest": latest, "decision": decision, "explanation": row["explanation"],
+            "setup": row.get("setup", []),
             "open_proposal_id": awaiting["id"] if awaiting else None,
             "serving_source": serving_source,
             "last_proposal": {"id": last_p["id"], "status": last_p["status"], "recommendation": last_p["recommendation"],
@@ -173,7 +208,8 @@ async def experiments():
                               "verdict": last_p["verdict"],
                               "srm_p_value_when_decided": next((ev["value"] for ev in last_p["decision"]["evidence"]
                                                                 if ev["field"] == "srm_p_value"), None),
-                              "stopped_because": _stopped_because(last_p["id"]), "timeline": _timeline(last_p["id"])}
+                              "stopped_because": _stopped_because(last_p["id"]), "timeline": _timeline(last_p["id"]),
+                              "undo": [{"step": c["step"], **c["undo"]} for c in last_p["planned_calls"] if c.get("undo")]}
             if last_p else None,
             "cleanup_pr": _cleanup_pr(last_p["id"]) if last_p else None,
             "next_refresh_at": row["next_refresh_at"],
@@ -230,7 +266,8 @@ async def proposal(proposal_id: int):
                            "why": "Completing does not compute results; the next allowed refresh does (docs/SPIKE.md, "
                                   "finding 4)."}], "status": p["status"], "created_at": p["created_at"],
             "policy_hash": p["policy_hash"], "current_policy_hash": policy.digest(), "log": log_rows, "pr": pr,
-            "as_of": (store.observation(p["observation_id"]) or {}).get("results_as_of")}
+            "as_of": (store.observation(p["observation_id"]) or {}).get("results_as_of"),
+            "github": _github(p["id"])}
 
 
 class Approval(BaseModel):
@@ -238,36 +275,56 @@ class Approval(BaseModel):
     reason: str | None = Field(default=None, max_length=200)
 
 
-@app.post("/api/proposals/{proposal_id}/approve", status_code=202)
-async def approve(proposal_id: int, body: Approval):
+def approve_proposal(proposal_id: int, actor: str, payload: dict | None = None) -> tuple[bool, str]:
+    """The one approval path, for the console button and a GitHub /approve comment alike."""
     p = store.proposal(proposal_id)
     if not p:
-        raise HTTPException(404, "no such proposal")
+        return False, "no such proposal"
     actions = switch.read(config.load())
     if not actions.enabled:
-        return _error(409, "actions_off", f"GAVEL's actions are off in Flagsmith: {actions.detail}")
+        return False, f"GAVEL's actions are off in Flagsmith: {actions.detail}"
     # A failed or blocked run needs this fresh approval; nothing retries on its own.
     if not store.set_proposal_status(proposal_id, "approved", expect=("open", "failed")):
-        return _error(409, "not_open", f"proposal is {store.proposal(proposal_id)['status']}, not open")
-    store.log("approved", {"recommendation": p["recommendation"], "winner_key": p["winner_key"]},
-              actor=body.approver.strip(), proposal_id=proposal_id, env_key=p["env_key"], experiment_id=p["experiment_id"])
+        return False, f"proposal is {store.proposal(proposal_id)['status']}, not open"
+    store.log("approved", {"recommendation": p["recommendation"], "winner_key": p["winner_key"], **(payload or {})},
+              actor=actor, proposal_id=proposal_id, env_key=p["env_key"], experiment_id=p["experiment_id"])
+
     async def run_then_refresh():
         await executor.execute(proposal_id)
         watcher.poke()
 
     _spawn(run_then_refresh())
+    return True, "execution started"
+
+
+def reject_proposal(proposal_id: int, actor: str, payload: dict | None = None) -> tuple[bool, str]:
+    p = store.proposal(proposal_id)
+    if not p:
+        return False, "no such proposal"
+    if not store.set_proposal_status(proposal_id, "rejected", expect=("open", "failed")):
+        return False, "proposal is not open"
+    store.log("rejected", payload or {}, actor=actor, proposal_id=proposal_id, env_key=p["env_key"],
+              experiment_id=p["experiment_id"])
+    return True, "rejected"
+
+
+@app.post("/api/proposals/{proposal_id}/approve", status_code=202)
+async def approve(proposal_id: int, body: Approval):
+    if not store.proposal(proposal_id):
+        raise HTTPException(404, "no such proposal")
+    ok, message = approve_proposal(proposal_id, body.approver.strip())
+    if not ok:
+        return _error(409, "actions_off" if message.startswith("GAVEL's actions are off") else "not_open", message)
     return {"execution": "started"}
 
 
 @app.post("/api/proposals/{proposal_id}/reject")
 async def reject(proposal_id: int, body: Approval):
-    p = store.proposal(proposal_id)
-    if not p:
+    if not store.proposal(proposal_id):
         raise HTTPException(404, "no such proposal")
-    if not store.set_proposal_status(proposal_id, "rejected", expect=("open", "failed")):
-        return _error(409, "not_open", "proposal is not open")
-    store.log("rejected", {"reason": body.reason}, actor=body.approver.strip(), proposal_id=proposal_id,
-              env_key=p["env_key"], experiment_id=p["experiment_id"])
+    ok, message = reject_proposal(proposal_id, body.approver.strip(), {"reason": body.reason})
+    if not ok:
+        return _error(409, "not_open", message)
     return {"status": "rejected"}
 
 

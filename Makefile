@@ -1,4 +1,4 @@
-.PHONY: setup reset dev api ui test smoke lint typecheck policy
+.PHONY: setup reset dev api ui test smoke lint typecheck policy judge
 
 setup:
 	bash scripts/setup.sh
@@ -29,3 +29,7 @@ typecheck:
 
 policy:
 	uv run python -m gavel.policy.compiler
+
+# Judges: the console on a recorded real run. No Docker, no Flagsmith account, no keys.
+judge:
+	bash scripts/judge.sh

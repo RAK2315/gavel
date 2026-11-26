@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { api, type Check, type Experiment, type Policy, type Timeline } from "../api";
+import { api, type Check, type Experiment, type Policy, type SetupItem, type Timeline, type Undo } from "../api";
 import { armColor } from "../charts/colors";
 import { ChanceChart } from "../charts/ChanceChart";
 import { LiftChart } from "../charts/LiftChart";
@@ -83,7 +83,12 @@ export function Detail({ e, policy, nowMs, cardOpen = false }: Props) {
         </section>
       )}
 
-      {e.last_proposal?.status === "executed" && e.last_proposal.timeline.approved && <Timings t={e.last_proposal.timeline} />}
+      {!isDone && e.setup.some((s) => s.level === "warn") && <SetupNotes items={e.setup.filter((s) => s.level === "warn")} />}
+
+      {e.last_proposal?.status === "executed" && e.last_proposal.timeline.approved && (
+        <Timings t={e.last_proposal.timeline} prOnGitHub={Boolean(e.cleanup_pr?.url)} />
+      )}
+      {e.last_proposal?.status === "executed" && e.last_proposal.undo.length > 0 && <UndoPanel items={e.last_proposal.undo} />}
 
       <div className="detail-grid">
         <section className="panel" aria-labelledby="checks-title">
@@ -198,7 +203,7 @@ export function Detail({ e, policy, nowMs, cardOpen = false }: Props) {
 }
 
 // Times are the decision log's own timestamps for this run. The gaps are subtraction of two recorded times, not estimates.
-function Timings({ t }: { t: Timeline }) {
+function Timings({ t, prOnGitHub }: { t: Timeline; prOnGitHub: boolean }) {
   const at = (s: string | null) => (s ? new Date(s).getTime() : null);
   const base = at(t.approved)!;
   const gap = (s: string | null) => (at(s) === null ? "n/a" : `+${((at(s)! - base) / 1000).toFixed(2)} s`);
@@ -214,8 +219,45 @@ function Timings({ t }: { t: Timeline }) {
           <span className="mono">{gap(t.complete_verified)}</span> experiment closed in Flagsmith and the winner served to everyone, confirmed by reading it back
         </li>
         <li>
-          <span className="mono">{gap(t.pr_opened)}</span> cleanup diff written
+          <span className="mono">{gap(t.pr_opened)}</span> {prOnGitHub ? "cleanup PR open on GitHub" : "cleanup diff written"}
         </li>
+      </ol>
+    </section>
+  );
+}
+
+// Platform traps found before or while data arrives (docs/SPIKE.md). The fix is shown for a person to run; GAVEL never runs it.
+function SetupNotes({ items }: { items: SetupItem[] }) {
+  return (
+    <section className="setup-notes" aria-label="Setup check">
+      <span className="setup-title">Setup check</span>
+      {items.map((s) => (
+        <div key={s.check} className="setup-item">
+          <b>{s.title}.</b> {s.detail}
+          {s.fix && (
+            <div className="setup-fix">
+              <span className="faint small">Fix, for a person to run (GAVEL does not run it):</span>
+              <code className="undo-cli">{s.fix}</code>
+            </div>
+          )}
+          <span className="faint small"> Finding {s.finding} in docs/SPIKE.md.</span>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function UndoPanel({ items }: { items: (Undo & { step: string })[] }) {
+  return (
+    <section className="undo-panel" aria-label="How to reverse this run">
+      <span className="timings-title">How to reverse this run, for a person (GAVEL does not run any of it)</span>
+      <ol>
+        {items.map((u) => (
+          <li key={u.step}>
+            {u.what}
+            {u.cli && <code className="undo-cli">{u.cli}</code>}
+          </li>
+        ))}
       </ol>
     </section>
   );

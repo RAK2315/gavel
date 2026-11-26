@@ -67,3 +67,14 @@ CREATE TABLE IF NOT EXISTS refresh_ledger (
   last_status      INTEGER,
   PRIMARY KEY (env_key, experiment_id, kind)
 );
+
+-- The GitHub issue that mirrors a proposal, so a person can approve from where they already work.
+CREATE TABLE IF NOT EXISTS github_issue (
+  proposal_id      INTEGER PRIMARY KEY REFERENCES proposal (id),
+  repo             TEXT NOT NULL,
+  number           INTEGER NOT NULL,
+  url              TEXT NOT NULL,
+  last_comment_id  INTEGER NOT NULL DEFAULT 0,  -- comments up to this id have been read
+  reported_status  TEXT,                        -- the proposal status last posted back to the issue
+  closed           INTEGER NOT NULL DEFAULT 0 CHECK (closed IN (0, 1))
+);

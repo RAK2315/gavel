@@ -8,6 +8,8 @@ All traffic in the demo is simulated: synthetic identities sent through the offi
 
 ![The GAVEL console: pricing_banner reads 97% chance to win, and GAVEL refuses it because Flagsmith's own split check fails](docs/img/console.png)
 
+**Judges, try it without any setup:** `make judge` (or `bash scripts/judge.sh`) runs the unit tests and opens the console on a recorded real run. It needs only uv and Node: no Docker, no Flagsmith account, no keys. The top bar says "Replay of a recorded run: not live" the whole time. Every call GAVEL makes, and where its real response is recorded, is listed in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+
 ## The problem it catches
 
 Flagsmith 2.295 ends an experiment with a rollout decision: control, a variant, or off. Its completion dialog pre-selects the leading variant ([PR #9021](https://github.com/Flagsmith/flagsmith/pull/9021)).
@@ -18,7 +20,8 @@ So the leader gets pre-selected, and nothing has checked the split it came from.
 
 GAVEL is that check and the decision around it:
 
-- It restores the weights when the demo is seeded, so Flagsmith's SRM check actually runs, and it **treats a missing SRM value as a refusal, never as a pass**.
+- It **treats a missing SRM value as a refusal, never as a pass**, and its setup check reads the flag's default weights so it can say why: when they are 0, it names the cause and shows the one command that fixes it.
+- `signup_form` is set up the usual way, weights left at 0. It reads 96.9% chance to win with `srm_p_value: null`. GAVEL refuses and shows `flagsmith flag update signup_form ... --weight three_fields=50 --yes`. Run once by hand, that command brought the check back (p = 0.80) and GAVEL then proposed the ship ([evidence/setup-fix-signup_form.md](evidence/setup-fix-signup_form.md)). GAVEL never runs the fix itself.
 - `pricing_banner` reads 97% chance to win. Flagsmith's own SRM check gives p below 0.001, because the simulated control arm loses 35% of its exposure events. GAVEL refuses it, shows both numbers side by side, and offers no Approve button. A refusal is never a proposal.
 - `onboarding_tooltip` has 44 simulated identities, below Flagsmith's documented floor of 50 per variation. GAVEL waits.
 - `checkout_cta` crosses 95%. GAVEL proposes shipping `bold` and shows the one Flagsmith call it will make (`POST .../complete/` with `{"rollout_decision": "variant", "rollout_variant": <id>}`) and the cleanup change. A named person approves, the winner is served to every identity, and the losing code is deleted.
@@ -42,9 +45,27 @@ Where the AI agents come in: **GAVEL is the part of an AI agent that is allowed 
 | Reads every running experiment's results through Flagsmith's MCP server | Completing an experiment with a rollout decision (the one Flagsmith write it can make) |
 | Evaluates the policy and records every check it ran | Opening the cleanup PR that deletes the losing code |
 | Refuses: a broken or missing SRM check, too few exposures, results not yet final | Retrying a run that failed: it needs a fresh approval, never an automatic retry |
-| Plans the exact calls it would make and shows them on the approval card | Turning actions back on: only a person can flip `gavel_actions_enabled` |
+| Spots setup traps (default weights at 0) and shows the fix | Running that fix: changing weights is a person's call, so GAVEL only shows the command |
+| Plans the exact calls, and how to reverse each one, and posts them to a GitHub issue | Turning actions back on: only a person can flip `gavel_actions_enabled` |
 
 A refusal never asks anyone anything: there is no Approve button for it.
+
+## Approve where you already work: GitHub
+
+Every proposal is also opened as an issue on the demo repo, with the verdict, Flagsmith's numbers, the exact calls in order, and how to reverse each one. A `/approve` comment from a GitHub login in `GAVEL_GITHUB_APPROVERS` goes through the same gate as the console's button (the off switch included), and the decision log records that GitHub login, which GitHub has verified, instead of a typed name. `/reject <reason>` rejects. GAVEL ignores commands from anyone else and says so, posts the outcome back with the measured time and the PR link, and closes the issue.
+
+One real run: [issue #4](https://github.com/RAK2315/gavel-demo-storefront/issues/4) was approved by comment, and GAVEL opened [PR #5](https://github.com/RAK2315/gavel-demo-storefront/pull/5) ([evidence/run-checkout_cta-p6.md](evidence/run-checkout_cta-p6.md)).
+
+## A command line for people and agents
+
+```
+uv run python -m gavel.cli status                   # one line per experiment
+uv run python -m gavel.cli explain signup_form      # checks, setup check, planned calls and their undo
+uv run python -m gavel.cli approve 6 --as "Sam"     # the console's approval, from a terminal
+uv run python -m gavel.cli --json explain checkout_cta
+```
+
+`--json` prints only the fields an agent needs. `explain` exits 0 when a proposal is ready for a person, 10 when GAVEL is waiting, and 20 when it refused, so a script or CI job can branch on it. The CLI talks only to gavel-api, like the console.
 
 ## The human's off switch
 
@@ -58,13 +79,15 @@ The executor reads the flag before every step and fails closed: if the flag cann
 
 ## Measured, not estimated
 
-From one real run (`evidence/run-checkout_cta-p4.md`, exported from the decision log):
+Two real runs, one per approval path, exported from the decision log:
 
-| Step | Time after the approval |
-|---|---|
-| A person approves | 0 |
-| Experiment closed in Flagsmith and the winner served to everyone, confirmed by reading it back | +0.621 s |
-| Cleanup branch pushed and the PR opened on GitHub ([gavel-demo-storefront#2](https://github.com/RAK2315/gavel-demo-storefront/pull/2)) | +7.914 s |
+| Step | Console approval ([p4](evidence/run-checkout_cta-p4.md)) | GitHub comment approval ([p6](evidence/run-checkout_cta-p6.md)) |
+|---|---|---|
+| A person approves | 0 | 0 |
+| Experiment closed in Flagsmith and the winner served to everyone, confirmed by reading it back | +0.621 s | +2.086 s |
+| Cleanup branch pushed and the PR opened on GitHub | +7.914 s ([#2](https://github.com/RAK2315/gavel-demo-storefront/pull/2)) | +11.095 s ([#5](https://github.com/RAK2315/gavel-demo-storefront/pull/5)) |
+
+Each column is one run (n = 1), not an average.
 
 Doing it by hand is the ten-step routine in `docs/DEMO.md`: refresh, wait out the 5-minute limit, read and judge the numbers, check the split, complete with a decision, come back for the final refresh, and delete the dead code. One timed manual run will be added here as n = 1; no estimate is given until then. Every other number in this repo is listed with its source in [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
 
@@ -81,7 +104,7 @@ Doing it by hand is the ten-step routine in `docs/DEMO.md`: refresh, wait out th
 
 Each has a reproduction script in `spike/repro/` and the log of the run in `spike/repro/logs/`. They are described as observed, with no claim about intent. Full write-up: [docs/SPIKE.md](docs/SPIKE.md).
 
-1. **Creating an experiment sets the flag's default variant weights to 0, and `srm_p_value` is then null.** Writing the weights back after start (with `flagsmith flag update --weight` or a `PUT` to the feature state) brings the check back. GAVEL's seed does this. Described in Flagsmith's parked draft PR #8798.
+1. **Creating an experiment sets the flag's default variant weights to 0, and `srm_p_value` is then null.** Writing the weights back after start (with `flagsmith flag update --weight` or a `PUT` to the feature state) brings the check back. GAVEL's setup check spots it and shows that command; the seed applies it to every demo experiment except `signup_form`. Described in Flagsmith's parked draft PR #8798.
 2. **`complete/` requires a rollout decision and writes it to the flag's environment default.** Without a body it returns 400 `{"rollout_decision":["This field is required."]}`. With a `variant` decision every new identity is served the winner and the rollout override is removed. GAVEL's ship is this one call.
 3. **Final results after completion read `srm_p_value: null`, even when the weights were restored during the run.** The rollout decision rewrites the defaults (100/0, or 0/0 for control), and the final computation reads them. Seen in four runs. Filed as [#9128](https://github.com/Flagsmith/flagsmith/issues/9128) (with finding 1). #8798's approach, which reads the rollout override, would not cover it, because completion removes the override.
 4. **Completing does not compute results.** The last running snapshot stays, with `is_final: false`, until the next refresh the 5-minute limit allows. Flagsmith's docs say "Results are frozen as final" on ending an experiment. Filed as [#9129](https://github.com/Flagsmith/flagsmith/issues/9129). GAVEL requests that refresh itself.
@@ -94,8 +117,8 @@ The 5-minute refresh limit itself is documented ("Results are computed on demand
 | Surface | What GAVEL uses it for | Code |
 |---|---|---|
 | MCP server | Every read: `list_experiments`, `get_experiment`, `get_experiment_results`, `get_experiment_exposures` | `gavel/flagsmith/reads.py` |
-| Admin API | Every write: `results/refresh/`, `exposures/refresh/`, and `complete/` with a rollout decision | `gavel/flagsmith/writes.py` |
-| CLI | Seeding: flags, keyed variants, the default-weight restore, the off-switch flag | `scripts/seed.py` |
+| Admin API | Every write: `results/refresh/`, `exposures/refresh/`, and `complete/` with a rollout decision; one read, the flag's default weights, for the setup check | `gavel/flagsmith/writes.py`, `gavel/flagsmith/admin.py` |
+| CLI | Seeding: flags, keyed variants, the default-weight restore, the off-switch flag; and the exact fix command the setup check shows | `scripts/seed.py`, `gavel/policy/setup_check.py` |
 | Python SDK | Simulated traffic: identity flags, exposures, conversions | `sim/simulator.py` |
 | A feature flag | `gavel_actions_enabled`: GAVEL's own off switch, read before every step | `gavel/flagsmith/switch.py` |
 
@@ -126,13 +149,15 @@ On Windows with Docker inside WSL:
 
 | Command | What it does |
 |---|---|
-| `make reset` | Recreates the five experiments from scratch and prints `hero take ready at HH:MM:SS` (Flagsmith's next allowed refresh). gavel-api can stay running. |
+| `make reset` | Recreates the six experiments from scratch and prints `hero take ready at HH:MM:SS` (Flagsmith's next allowed refresh). gavel-api can stay running. |
 | `make dev` | gavel-api on :8010 and the console on :5173 |
 | `make policy` | Compiles `policy/policy.md`, shows the diff, applies on confirmation |
 | `make test` | Engine, Flagsmith client and executor tests (no stack needed) |
 | `make smoke` | End to end against the running stack (reseeds the demo) |
 | `uv run python scripts/actions_switch.py off` | The same as turning `gavel_actions_enabled` off in the dashboard |
 | `uv run python -m gavel.referee` | The read-only referee MCP server, over stdio |
+| `make judge` | Unit tests, then the console on a recorded real run (no Docker, no keys) |
+| `uv run python -m gavel.cli status` | The command line (see above) |
 
 To demo the hero moment: `make reset`, wait for the printed time, click "+400" next to `checkout_cta` in the simulated traffic panel shortly before it, and the next refresh crosses 95%.
 
@@ -149,6 +174,8 @@ flowchart LR
   EX -- reads gavel_actions_enabled before every step --> FS
   EX -- complete with rollout decision --> FS
   EX --> PR[Cleanup diff or PR]
+  GH[GitHub issue: /approve comment] -- same gate --> API
+  W -- default weights, for the setup check --> FS
   W --> DB[(SQLite: observations, proposals, append-only log)]
   EX --> DB
   REF[Referee MCP tool, read-only] -- reads --> MCP
@@ -166,7 +193,7 @@ More detail per component: `docs/HOW-IT-WORKS.md`. Decision record: `docs/ADR-00
 ## Scope and honest limits
 
 - Traffic is simulated. Conversion rates are fixed per arm, so every reset reaches the same verdicts, but Flagsmith buckets identities by hash and the per-arm counts differ between resets. One reset produced a split that failed Flagsmith's own SRM check; GAVEL refused it (docs/SPIKE.md).
-- No authentication. Anyone with the console can approve; the typed approver name is recorded in the append-only decision log.
+- No authentication on the console. Anyone with it can approve; the typed approver name is recorded in the append-only decision log. The GitHub path is the one with a verified identity: only listed GitHub logins can approve there.
 - One environment at a time, the demo one. GAVEL does not create experiments or reweight them mid-run.
 - Without `DEMO_APP_REMOTE` the cleanup step runs no git: it writes the diff to `data/cleanup-patches/` and the console labels it "not pushed". With it set, GAVEL clones the demo repo, pushes a branch and `gh pr create` opens a real PR.
 - Tested against self-hosted Flagsmith 2.295.2 (Experimentation is beta). The behaviours above may change in later releases.
@@ -181,8 +208,11 @@ More detail per component: `docs/HOW-IT-WORKS.md`. Decision record: `docs/ADR-00
   - the off switch blocks before the first write, and a mid-run flip stops at the next step;
   - reconcile finishes exactly once after a crash, in both crash positions;
   - the cleanup diff deletes exactly the losing code;
-  - local mode runs no git.
-- `tests/test_smoke.py` (end to end, on the real stack): reset, one watch tick reaches the expected verdict for all five experiments, then a real approved rollback is completed and read back from Flagsmith.
+  - local mode runs no git;
+  - every planned step carries how to reverse it, and no command is guessed without the experiment's split;
+  - GitHub approval: one issue per proposal showing the exact calls, only listed logins can approve, a command is acted on once, settled proposals are reported and closed, and it is off without an approver list.
+- `tests/test_engine.py` also covers the setup check: weights at 0 with the exact fix, no fix offered for a partial rollout, quiet when the weights match or cannot be read, final results, a missing primary metric.
+- `tests/test_smoke.py` (end to end, on the real stack): reset, one watch tick reaches the expected verdict for all six experiments and the setup check names the fix for `signup_form`, then a real approved rollback is completed and read back from Flagsmith.
 
 ## License
 

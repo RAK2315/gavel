@@ -14,6 +14,7 @@ Every number the README, the console copy or the demo script states, and where i
 | Final `srm_p_value` after completion | `null` in four runs (0.933, 0.812, 0.914 while running; 0.971 in the live demo) | f3 and f4 logs; spike/verify_v2295_log.txt; evidence/run-checkout_cta-p4.md |
 | Results after completion, no refresh | unchanged `as_of`, `is_final: false` at 5 s and 60 s | spike/repro/logs/f4_complete_does_not_compute.txt |
 | Non-cohort identities, 50% rollout | 201 / 59 / 40 of 300 with zeroed defaults; 110 / 100 / 90 after restore | spike/repro/logs/f5_weight_restore_outside_cohort.txt |
+| Setup check's fix on `signup_form` | `srm_p_value` null before; 0.8003 on the next results after the command | evidence/setup-fix-signup_form.md |
 | A reset where Flagsmith's own bucketing failed SRM | search_ranking 341 / 259 of 600, `srm_p_value` 0.00082 | docs/SPIKE.md (observed during a smoke-test reset) |
 
 ## GAVEL's own timings
@@ -22,6 +23,8 @@ Every number the README, the console copy or the demo script states, and where i
 |---|---|---|
 | Approve to completion confirmed by reading Flagsmith back | 0.621 s (one run) | evidence/run-checkout_cta-p4.md |
 | Approve to cleanup branch pushed and PR opened on GitHub | 7.914 s (one run, gavel-demo-storefront#2) | evidence/run-checkout_cta-p4.md |
+| GitHub `/approve` comment picked up to completion confirmed | 2.086 s (one run) | evidence/run-checkout_cta-p6.md |
+| GitHub `/approve` comment picked up to PR opened | 11.095 s (one run, gavel-demo-storefront#5) | evidence/run-checkout_cta-p6.md |
 | Demo reset (`scripts/reset-demo.sh`) | 65 s on one timed run (`time bash scripts/reset-demo.sh`), 97 s on a later one (the seed's own printout); it varies by run | this file; seed output |
 | Manual routine, by hand in Flagsmith's UI | not yet measured: the owner times one run (n = 1) | docs/DEMO.md, "The manual routine" |
 
@@ -42,10 +45,11 @@ These are inputs to the simulator in `sim/scenarios.py`, not measurements of any
 | onboarding_tooltip | 44 | below Flagsmith's documented floor of 50 per variation; one reset gave 25 control / 19 video |
 | search_ranking | 600 | same conversion rate in both arms |
 | exit_popup | 700 | the variant converts at half control's rate |
+| signup_form | 700 | default weights left at 0 on purpose, so Flagsmith's SRM check returns no value |
 
 ## Tests
 
 | Claim | Value | Where |
 |---|---|---|
-| Unit tests | 63 passed (`uv run pytest -m "not e2e"`) | test_engine, test_flagsmith_client, test_executor |
-| End to end | 1 passed (`uv run pytest -m e2e`): reset, five verdicts, a real approved rollback read back from Flagsmith | tests/test_smoke.py |
+| Unit tests | 74 passed (`uv run pytest -m "not e2e"`) | test_engine, test_flagsmith_client, test_executor |
+| End to end | 1 passed (`uv run pytest -m e2e`): reset, six experiments, the setup check's fix, a real approved rollback read back from Flagsmith | tests/test_smoke.py |

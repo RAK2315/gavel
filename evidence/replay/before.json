@@ -1,0 +1,1870 @@
+{
+ "recorded_at": "2026-11-26T16:11:22.737741Z",
+ "responses": {
+  "/health": {
+   "flagsmith": "ok",
+   "mcp": "ok",
+   "env_key": "PiQaCnbpT2zToM5jJPTqxg",
+   "actions": {
+    "flag": "gavel_actions_enabled",
+    "enabled": true,
+    "detail": "gavel_actions_enabled is on",
+    "read_at": "2026-11-26T16:11:20.418381Z",
+    "source": "flagsmith:/api/v1/flags/ (environment gavel control)"
+   },
+   "watcher": {
+    "last_tick_at": "2026-11-26T16:11:11.712773Z",
+    "running": true,
+    "error": null
+   }
+  },
+  "/experiments": {
+   "env_key": "PiQaCnbpT2zToM5jJPTqxg",
+   "policy_hash": "79ddffea6ab1",
+   "server_time": "2026-11-26T16:11:21.051738Z",
+   "experiments": [
+    {
+     "id": 95,
+     "name": "Checkout button copy",
+     "hypothesis": "Bolder checkout copy raises completed checkouts.",
+     "flag": "checkout_cta",
+     "status": "running",
+     "started_at": "2026-11-26T16:03:26.545195Z",
+     "ended_at": null,
+     "variants": [
+      {
+       "key": "control",
+       "is_control": true,
+       "remainder": true,
+       "rollout_pct": 34.0
+      },
+      {
+       "key": "bold",
+       "is_control": false,
+       "rollout_pct": 33.0
+      },
+      {
+       "key": "subtle",
+       "is_control": false,
+       "rollout_pct": 33.0
+      }
+     ],
+     "latest": {
+      "observed_at": "2026-11-26T16:10:38.940933Z",
+      "as_of": "2026-11-26T16:10:27.259215Z",
+      "is_final": false,
+      "source": "flagsmith:get_experiment_results",
+      "exposures_source": "flagsmith:get_experiment_exposures",
+      "arms": [
+       {
+        "key": "bold",
+        "n": 450,
+        "conversions": 68.0
+       },
+       {
+        "key": "subtle",
+        "n": 400,
+        "conversions": 42.0
+       },
+       {
+        "key": "control",
+        "n": 450,
+        "conversions": 45.0
+       }
+      ],
+      "inference": [
+       {
+        "key": "bold",
+        "lift": 0.5111111111111111,
+        "ci_low": -0.023281020908022643,
+        "ci_high": 1.045503243130245,
+        "chance_to_win": 0.9695745520261096
+       },
+       {
+        "key": "subtle",
+        "lift": 0.049999999999999906,
+        "ci_low": -0.36877115711545483,
+        "ci_high": 0.4687711571154547,
+        "chance_to_win": 0.592512839035736
+       }
+      ],
+      "srm_p_value": 0.2087598597110689,
+      "excluded_identities": 0
+     },
+     "decision": {
+      "verdict": "winning",
+      "recommendation": "ship",
+      "winner_key": "bold",
+      "fired_rule": {
+       "id": "ship",
+       "text": "Ship a winner. If a variant's chance to beat control on the primary metric is 95% or higher, propose shipping it.",
+       "compiled": "best chance_to_win >= 0.95"
+      },
+      "evidence": [
+       {
+        "field": "srm_p_value",
+        "value": 0.2087598597110689,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "excluded_identities",
+        "value": 0,
+        "source": "flagsmith:get_experiment_exposures"
+       },
+       {
+        "field": "n.control",
+        "value": 450,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.control",
+        "value": 45.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "n.bold",
+        "value": 450,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.bold",
+        "value": 68.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "n.subtle",
+        "value": 400,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.subtle",
+        "value": 42.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "chance_to_win.bold",
+        "value": 0.9695745520261096,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "lift.bold",
+        "value": [
+         0.5111111111111111,
+         -0.023281020908022643,
+         1.045503243130245
+        ],
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "chance_to_win.subtle",
+        "value": 0.592512839035736,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "lift.subtle",
+        "value": [
+         0.049999999999999906,
+         -0.36877115711545483,
+         0.4687711571154547
+        ],
+        "source": "flagsmith:get_experiment_results"
+       }
+      ],
+      "refusal_reason": null,
+      "primary_metric_id": 95,
+      "checks": [
+       {
+        "check": "split",
+        "status": "ok",
+        "detail": "SRM p = 0.21, at or above 0.001: users are split as configured."
+       },
+       {
+        "check": "quarantine",
+        "status": "ok",
+        "detail": "0 quarantined, limit 25."
+       },
+       {
+        "check": "floors",
+        "status": "ok",
+        "detail": "Every arm has at least 50 identities and 5 conversions."
+       },
+       {
+        "check": "guardrails",
+        "status": "skipped",
+        "detail": "This experiment has no guardrail metrics."
+       },
+       {
+        "check": "primary",
+        "status": "decided",
+        "detail": "bold has 97.0% chance to beat control, at or above 95%."
+       },
+       {
+        "check": "duration",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       }
+      ]
+     },
+     "explanation": {
+      "text": "bold has a 97.0% chance to beat control, lift +51.1% (95% interval -2.3% to +104.6%). Rule fired: best chance_to_win >= 0.95. Proposing to roll bold to 100%, complete the experiment, and open a cleanup PR."
+     },
+     "setup": [],
+     "open_proposal_id": 6,
+     "serving_source": "flagsmith:get_experiment, experiment_rollout",
+     "last_proposal": {
+      "id": 6,
+      "status": "open",
+      "recommendation": "ship",
+      "winner_key": "bold",
+      "approver": null,
+      "verdict": "winning",
+      "srm_p_value_when_decided": 0.2087598597110689,
+      "stopped_because": null,
+      "timeline": {
+       "raised": "2026-11-26T16:10:39.896323Z",
+       "approved": null,
+       "complete_verified": null,
+       "pr_opened": null
+      },
+      "undo": [
+       {
+        "step": "complete",
+        "what": "Completing cannot be reopened. To serve the experiment's split again, set the flag's default weights back to it:",
+        "cli": "flagsmith flag update checkout_cta --project 1 --environment PiQaCnbpT2zToM5jJPTqxg --weight bold=33 --weight subtle=33 --yes"
+       },
+       {
+        "step": "pr",
+        "what": "Close the cleanup pull request without merging. Nothing reaches main until someone merges it.",
+        "cli": null
+       }
+      ]
+     },
+     "cleanup_pr": null,
+     "next_refresh_at": "2026-11-26T16:15:26.775995Z",
+     "final_pending_until": null,
+     "simulated": true
+    },
+    {
+     "id": 96,
+     "name": "Annual plan first on pricing",
+     "hypothesis": "Showing the annual plan first raises plan purchases.",
+     "flag": "pricing_banner",
+     "status": "running",
+     "started_at": "2026-11-26T16:03:27.508776Z",
+     "ended_at": null,
+     "variants": [
+      {
+       "key": "control",
+       "is_control": true,
+       "remainder": true,
+       "rollout_pct": 50.0
+      },
+      {
+       "key": "annual_first",
+       "is_control": false,
+       "rollout_pct": 50.0
+      }
+     ],
+     "latest": {
+      "observed_at": "2026-11-26T16:10:27.996047Z",
+      "as_of": "2026-11-26T16:10:16.379662Z",
+      "is_final": false,
+      "source": "flagsmith:get_experiment_results",
+      "exposures_source": "flagsmith:get_experiment_exposures",
+      "arms": [
+       {
+        "key": "control",
+        "n": 237,
+        "conversions": 24.0
+       },
+       {
+        "key": "annual_first",
+        "n": 336,
+        "conversions": 60.0
+       }
+      ],
+      "inference": [
+       {
+        "key": "annual_first",
+        "lift": 0.7633928571428572,
+        "ci_low": -0.01970056611183657,
+        "ci_high": 1.546486280397551,
+        "chance_to_win": 0.9719756280617916
+       }
+      ],
+      "srm_p_value": 3.5374430605064176e-05,
+      "excluded_identities": 0
+     },
+     "decision": {
+      "verdict": "invalid",
+      "recommendation": "investigate",
+      "winner_key": null,
+      "fired_rule": {
+       "id": "srm",
+       "text": "Never act on a broken split. If Flagsmith's sample ratio mismatch check gives a p-value below 0.001, the experiment is invalid: investigate, do not ship.",
+       "compiled": "srm_p_value < 0.001"
+      },
+      "evidence": [
+       {
+        "field": "srm_p_value",
+        "value": 3.5374430605064176e-05,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "excluded_identities",
+        "value": 0,
+        "source": "flagsmith:get_experiment_exposures"
+       },
+       {
+        "field": "n.control",
+        "value": 237,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.control",
+        "value": 24.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "n.annual_first",
+        "value": 336,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.annual_first",
+        "value": 60.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "chance_to_win.annual_first",
+        "value": 0.9719756280617916,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "lift.annual_first",
+        "value": [
+         0.7633928571428572,
+         -0.01970056611183657,
+         1.546486280397551
+        ],
+        "source": "flagsmith:get_experiment_results"
+       }
+      ],
+      "refusal_reason": "Flagsmith's SRM check gives p = 3.5e-05, below 0.001. The traffic split is not what was configured, so the result cannot be trusted.",
+      "primary_metric_id": 96,
+      "checks": [
+       {
+        "check": "split",
+        "status": "decided",
+        "detail": "Flagsmith's SRM check gives p = 3.5e-05, below 0.001. The traffic split is not what was configured, so the result cannot be trusted."
+       },
+       {
+        "check": "quarantine",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       },
+       {
+        "check": "floors",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       },
+       {
+        "check": "guardrails",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       },
+       {
+        "check": "primary",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       },
+       {
+        "check": "duration",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       }
+      ]
+     },
+     "explanation": {
+      "text": "Refusing to act. It reads 97.2% chance to beat control for annual_first, but Flagsmith's SRM check gives p = 3.5e-05, below 0.001. The traffic split is not what was configured, so the result cannot be trusted."
+     },
+     "setup": [],
+     "open_proposal_id": null,
+     "serving_source": "flagsmith:get_experiment, experiment_rollout",
+     "last_proposal": null,
+     "cleanup_pr": null,
+     "next_refresh_at": "2026-11-26T16:15:15.278552Z",
+     "final_pending_until": null,
+     "simulated": true
+    },
+    {
+     "id": 97,
+     "name": "Onboarding video tooltip",
+     "hypothesis": "A short video tooltip raises onboarding completion.",
+     "flag": "onboarding_tooltip",
+     "status": "running",
+     "started_at": "2026-11-26T16:03:28.515708Z",
+     "ended_at": null,
+     "variants": [
+      {
+       "key": "control",
+       "is_control": true,
+       "remainder": true,
+       "rollout_pct": 50.0
+      },
+      {
+       "key": "video",
+       "is_control": false,
+       "rollout_pct": 50.0
+      }
+     ],
+     "latest": {
+      "observed_at": "2026-11-26T16:10:29.231030Z",
+      "as_of": "2026-11-26T16:10:17.431627Z",
+      "is_final": false,
+      "source": "flagsmith:get_experiment_results",
+      "exposures_source": "flagsmith:get_experiment_exposures",
+      "arms": [
+       {
+        "key": "video",
+        "n": 22,
+        "conversions": 9.0
+       },
+       {
+        "key": "control",
+        "n": 22,
+        "conversions": 7.0
+       }
+      ],
+      "inference": [
+       {
+        "key": "video",
+        "null": true
+       }
+      ],
+      "srm_p_value": null,
+      "excluded_identities": 0
+     },
+     "decision": {
+      "verdict": "insufficient_data",
+      "recommendation": "wait",
+      "winner_key": null,
+      "fired_rule": {
+       "id": "floors",
+       "text": "Wait for enough data. Every arm needs at least 50 identities, and for conversion metrics at least 5 conversions, before any decision.",
+       "compiled": "any arm n < 50 or conversions < 5, or inference is null"
+      },
+      "evidence": [
+       {
+        "field": "srm_p_value",
+        "value": null,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "excluded_identities",
+        "value": 0,
+        "source": "flagsmith:get_experiment_exposures"
+       },
+       {
+        "field": "n.control",
+        "value": 22,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.control",
+        "value": 7.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "n.video",
+        "value": 22,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.video",
+        "value": 9.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "chance_to_win.video",
+        "value": null,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "lift.video",
+        "value": null,
+        "source": "flagsmith:get_experiment_results"
+       }
+      ],
+      "refusal_reason": "control has n = 22 identities on onboarding_finished; the floor is 50 per arm.",
+      "primary_metric_id": 97,
+      "checks": [
+       {
+        "check": "split",
+        "status": "unknown",
+        "detail": "Flagsmith returned no SRM value yet. Checked again once the floors are met."
+       },
+       {
+        "check": "quarantine",
+        "status": "ok",
+        "detail": "0 quarantined, limit 25."
+       },
+       {
+        "check": "floors",
+        "status": "decided",
+        "detail": "control has n = 22 identities on onboarding_finished; the floor is 50 per arm."
+       },
+       {
+        "check": "guardrails",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       },
+       {
+        "check": "primary",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       },
+       {
+        "check": "duration",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       }
+      ]
+     },
+     "explanation": {
+      "text": "Waiting. control has n = 22 identities on onboarding_finished; the floor is 50 per arm."
+     },
+     "setup": [],
+     "open_proposal_id": null,
+     "serving_source": "flagsmith:get_experiment, experiment_rollout",
+     "last_proposal": null,
+     "cleanup_pr": null,
+     "next_refresh_at": "2026-11-26T16:15:16.362562Z",
+     "final_pending_until": null,
+     "simulated": true
+    },
+    {
+     "id": 98,
+     "name": "Semantic search ranking",
+     "hypothesis": "Semantic ranking raises search result clicks.",
+     "flag": "search_ranking",
+     "status": "running",
+     "started_at": "2026-11-26T16:03:29.548231Z",
+     "ended_at": null,
+     "variants": [
+      {
+       "key": "control",
+       "is_control": true,
+       "remainder": true,
+       "rollout_pct": 50.0
+      },
+      {
+       "key": "semantic",
+       "is_control": false,
+       "rollout_pct": 50.0
+      }
+     ],
+     "latest": {
+      "observed_at": "2026-11-26T16:10:30.312851Z",
+      "as_of": "2026-11-26T16:10:18.469836Z",
+      "is_final": false,
+      "source": "flagsmith:get_experiment_results",
+      "exposures_source": "flagsmith:get_experiment_exposures",
+      "arms": [
+       {
+        "key": "control",
+        "n": 297,
+        "conversions": 36.0
+       },
+       {
+        "key": "semantic",
+        "n": 303,
+        "conversions": 36.0
+       }
+      ],
+      "inference": [
+       {
+        "key": "semantic",
+        "lift": -0.019801980198019875,
+        "ci_low": -0.44529175730572185,
+        "ci_high": 0.4056877969096821,
+        "chance_to_win": 0.4636607680112342
+       }
+      ],
+      "srm_p_value": 0.8064959405073401,
+      "excluded_identities": 0
+     },
+     "decision": {
+      "verdict": "inconclusive",
+      "recommendation": "wait",
+      "winner_key": null,
+      "fired_rule": {
+       "id": "inconclusive",
+       "text": "No stopping rule applies yet, so GAVEL keeps watching.",
+       "compiled": "0.05 < chance_to_win < 0.95"
+      },
+      "evidence": [
+       {
+        "field": "srm_p_value",
+        "value": 0.8064959405073401,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "excluded_identities",
+        "value": 0,
+        "source": "flagsmith:get_experiment_exposures"
+       },
+       {
+        "field": "n.control",
+        "value": 297,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.control",
+        "value": 36.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "n.semantic",
+        "value": 303,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.semantic",
+        "value": 36.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "chance_to_win.semantic",
+        "value": 0.4636607680112342,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "lift.semantic",
+        "value": [
+         -0.019801980198019875,
+         -0.44529175730572185,
+         0.4056877969096821
+        ],
+        "source": "flagsmith:get_experiment_results"
+       }
+      ],
+      "refusal_reason": null,
+      "primary_metric_id": 98,
+      "checks": [
+       {
+        "check": "split",
+        "status": "ok",
+        "detail": "SRM p = 0.81, at or above 0.001: users are split as configured."
+       },
+       {
+        "check": "quarantine",
+        "status": "ok",
+        "detail": "0 quarantined, limit 25."
+       },
+       {
+        "check": "floors",
+        "status": "ok",
+        "detail": "Every arm has at least 50 identities and 5 conversions."
+       },
+       {
+        "check": "guardrails",
+        "status": "skipped",
+        "detail": "This experiment has no guardrail metrics."
+       },
+       {
+        "check": "primary",
+        "status": "ok",
+        "detail": "Best is semantic at 46.4%: between 5% and 95%, so no winner and no loser yet."
+       },
+       {
+        "check": "duration",
+        "status": "ok",
+        "detail": "Still inside the time limit; the policy's limit is 336 h."
+       }
+      ]
+     },
+     "explanation": {
+      "text": "Inconclusive so far: best is semantic at 46.4% chance to beat control. Watching."
+     },
+     "setup": [],
+     "open_proposal_id": null,
+     "serving_source": "flagsmith:get_experiment, experiment_rollout",
+     "last_proposal": null,
+     "cleanup_pr": null,
+     "next_refresh_at": "2026-11-26T16:15:17.428563Z",
+     "final_pending_until": null,
+     "simulated": true
+    },
+    {
+     "id": 99,
+     "name": "Exit-intent discount popup",
+     "hypothesis": "A discount popup on exit intent raises completed checkouts.",
+     "flag": "exit_popup",
+     "status": "running",
+     "started_at": "2026-11-26T16:03:30.514747Z",
+     "ended_at": null,
+     "variants": [
+      {
+       "key": "control",
+       "is_control": true,
+       "remainder": true,
+       "rollout_pct": 50.0
+      },
+      {
+       "key": "popup",
+       "is_control": false,
+       "rollout_pct": 50.0
+      }
+     ],
+     "latest": {
+      "observed_at": "2026-11-26T16:10:31.554962Z",
+      "as_of": "2026-11-26T16:10:19.518649Z",
+      "is_final": false,
+      "source": "flagsmith:get_experiment_results",
+      "exposures_source": "flagsmith:get_experiment_exposures",
+      "arms": [
+       {
+        "key": "popup",
+        "n": 346,
+        "conversions": 21.0
+       },
+       {
+        "key": "control",
+        "n": 354,
+        "conversions": 42.0
+       }
+      ],
+      "inference": [
+       {
+        "key": "popup",
+        "lift": -0.48843930635838156,
+        "ci_low": -0.7458322565387476,
+        "ci_high": -0.23104635617801556,
+        "chance_to_win": 9.988498917185007e-05
+       }
+      ],
+      "srm_p_value": 0.7623688184698398,
+      "excluded_identities": 0
+     },
+     "decision": {
+      "verdict": "losing",
+      "recommendation": "rollback",
+      "winner_key": "control",
+      "fired_rule": {
+       "id": "rollback",
+       "text": "Roll back a loser. If every variant's chance to beat control on the primary metric is 5% or lower, propose rolling back to control.",
+       "compiled": "every chance_to_win <= 0.05"
+      },
+      "evidence": [
+       {
+        "field": "srm_p_value",
+        "value": 0.7623688184698398,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "excluded_identities",
+        "value": 0,
+        "source": "flagsmith:get_experiment_exposures"
+       },
+       {
+        "field": "n.control",
+        "value": 354,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.control",
+        "value": 42.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "n.popup",
+        "value": 346,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.popup",
+        "value": 21.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "chance_to_win.popup",
+        "value": 9.988498917185007e-05,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "lift.popup",
+        "value": [
+         -0.48843930635838156,
+         -0.7458322565387476,
+         -0.23104635617801556
+        ],
+        "source": "flagsmith:get_experiment_results"
+       }
+      ],
+      "refusal_reason": null,
+      "primary_metric_id": 99,
+      "checks": [
+       {
+        "check": "split",
+        "status": "ok",
+        "detail": "SRM p = 0.76, at or above 0.001: users are split as configured."
+       },
+       {
+        "check": "quarantine",
+        "status": "ok",
+        "detail": "0 quarantined, limit 25."
+       },
+       {
+        "check": "floors",
+        "status": "ok",
+        "detail": "Every arm has at least 50 identities and 5 conversions."
+       },
+       {
+        "check": "guardrails",
+        "status": "skipped",
+        "detail": "This experiment has no guardrail metrics."
+       },
+       {
+        "check": "primary",
+        "status": "decided",
+        "detail": "Every variant is at or below 5% chance to beat control."
+       },
+       {
+        "check": "duration",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       }
+      ]
+     },
+     "explanation": {
+      "text": "Every variant is very likely worse than control. Proposing to roll back to control and remove the variants."
+     },
+     "setup": [],
+     "open_proposal_id": 5,
+     "serving_source": "flagsmith:get_experiment, experiment_rollout",
+     "last_proposal": {
+      "id": 5,
+      "status": "open",
+      "recommendation": "rollback",
+      "winner_key": "control",
+      "approver": null,
+      "verdict": "losing",
+      "srm_p_value_when_decided": 0.7623688184698398,
+      "stopped_because": null,
+      "timeline": {
+       "raised": "2026-11-26T16:05:50.421349Z",
+       "approved": null,
+       "complete_verified": null,
+       "pr_opened": null
+      },
+      "undo": [
+       {
+        "step": "complete",
+        "what": "Completing cannot be reopened. To serve the experiment's split again, set the flag's default weights back to it:",
+        "cli": "flagsmith flag update exit_popup --project 1 --environment PiQaCnbpT2zToM5jJPTqxg --weight popup=50 --yes"
+       },
+       {
+        "step": "pr",
+        "what": "Close the cleanup pull request without merging. Nothing reaches main until someone merges it.",
+        "cli": null
+       }
+      ]
+     },
+     "cleanup_pr": null,
+     "next_refresh_at": "2026-11-26T16:15:18.515787Z",
+     "final_pending_until": null,
+     "simulated": true
+    },
+    {
+     "id": 100,
+     "name": "Three-field signup form",
+     "hypothesis": "A three-field signup form raises completed signups.",
+     "flag": "signup_form",
+     "status": "running",
+     "started_at": "2026-11-26T16:03:31.502472Z",
+     "ended_at": null,
+     "variants": [
+      {
+       "key": "control",
+       "is_control": true,
+       "remainder": true,
+       "rollout_pct": 50.0
+      },
+      {
+       "key": "three_fields",
+       "is_control": false,
+       "rollout_pct": 50.0
+      }
+     ],
+     "latest": {
+      "observed_at": "2026-11-26T16:10:32.605877Z",
+      "as_of": "2026-11-26T16:10:20.556990Z",
+      "is_final": false,
+      "source": "flagsmith:get_experiment_results",
+      "exposures_source": "flagsmith:get_experiment_exposures",
+      "arms": [
+       {
+        "key": "control",
+        "n": 354,
+        "conversions": 35.0
+       },
+       {
+        "key": "three_fields",
+        "n": 346,
+        "conversions": 55.0
+       }
+      ],
+      "inference": [
+       {
+        "key": "three_fields",
+        "lift": 0.6077621800165153,
+        "ci_low": -0.03150691134051897,
+        "ci_high": 1.2470312713735496,
+        "chance_to_win": 0.9687945712920951
+       }
+      ],
+      "srm_p_value": null,
+      "excluded_identities": 0
+     },
+     "decision": {
+      "verdict": "invalid",
+      "recommendation": "investigate",
+      "winner_key": null,
+      "fired_rule": {
+       "id": "srm_unavailable",
+       "text": "Never trust a split that cannot be checked. If every arm has enough data but Flagsmith returns no sample ratio mismatch value, the experiment is invalid.",
+       "compiled": "floors met and srm_p_value is null"
+      },
+      "evidence": [
+       {
+        "field": "srm_p_value",
+        "value": null,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "excluded_identities",
+        "value": 0,
+        "source": "flagsmith:get_experiment_exposures"
+       },
+       {
+        "field": "n.control",
+        "value": 354,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.control",
+        "value": 35.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "n.three_fields",
+        "value": 346,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "conversions.three_fields",
+        "value": 55.0,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "chance_to_win.three_fields",
+        "value": 0.9687945712920951,
+        "source": "flagsmith:get_experiment_results"
+       },
+       {
+        "field": "lift.three_fields",
+        "value": [
+         0.6077621800165153,
+         -0.03150691134051897,
+         1.2470312713735496
+        ],
+        "source": "flagsmith:get_experiment_results"
+       }
+      ],
+      "refusal_reason": "Every arm has enough data but Flagsmith returned no SRM value, so the split was not checked. This happens when the flag's default variant weights are 0, which creating an experiment sets.",
+      "primary_metric_id": 100,
+      "checks": [
+       {
+        "check": "split",
+        "status": "decided",
+        "detail": "Every arm has enough data but Flagsmith returned no SRM value, so the split was not checked. This happens when the flag's default variant weights are 0, which creating an experiment sets."
+       },
+       {
+        "check": "quarantine",
+        "status": "ok",
+        "detail": "0 quarantined, limit 25."
+       },
+       {
+        "check": "floors",
+        "status": "ok",
+        "detail": "Every arm has at least 50 identities and 5 conversions."
+       },
+       {
+        "check": "guardrails",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       },
+       {
+        "check": "primary",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       },
+       {
+        "check": "duration",
+        "status": "not_reached",
+        "detail": "Not checked: an earlier check decided."
+       }
+      ]
+     },
+     "explanation": {
+      "text": "Refusing to act. It reads 96.9% chance to beat control for three_fields, but Every arm has enough data but Flagsmith returned no SRM value, so the split was not checked. This happens when the flag's default variant weights are 0, which creating an experiment sets."
+     },
+     "setup": [
+      {
+       "check": "zeroed_defaults",
+       "level": "warn",
+       "title": "Flagsmith's split check will return no value",
+       "detail": "The flag's default variant weights in this environment are all 0 (creating an experiment sets them to 0). Flagsmith's sample ratio check reads those weights, so srm_p_value comes back null, and GAVEL refuses to ship without it. Setting the defaults back to the experiment's split brings the check back.",
+       "fix": "flagsmith flag update signup_form --project 1 --environment PiQaCnbpT2zToM5jJPTqxg --weight three_fields=50 --yes",
+       "finding": "1",
+       "fix_run_by_gavel": false
+      }
+     ],
+     "open_proposal_id": null,
+     "serving_source": "flagsmith:get_experiment, experiment_rollout",
+     "last_proposal": null,
+     "cleanup_pr": null,
+     "next_refresh_at": "2026-11-26T16:15:19.715501Z",
+     "final_pending_until": null,
+     "simulated": true
+    }
+   ]
+  },
+  "/log": [
+   {
+    "seq": 30,
+    "at": "2026-11-26T16:05:27.943500Z",
+    "env_key": "PiQaCnbpT2zToM5jJPTqxg",
+    "experiment_id": null,
+    "actor": "gavel",
+    "kind": "actions_switch",
+    "proposal_id": null,
+    "payload": {
+     "flag": "gavel_actions_enabled",
+     "enabled": true,
+     "detail": "gavel_actions_enabled is on",
+     "read_at": "2026-11-26T16:05:26.307673Z",
+     "source": "flagsmith:/api/v1/flags/ (environment gavel control)"
+    }
+   },
+   {
+    "seq": 31,
+    "at": "2026-11-26T16:05:46.411696Z",
+    "env_key": "PiQaCnbpT2zToM5jJPTqxg",
+    "experiment_id": 96,
+    "actor": "gavel",
+    "kind": "refusal",
+    "proposal_id": null,
+    "payload": {
+     "verdict": "invalid",
+     "recommendation": "investigate",
+     "winner_key": null,
+     "rule": "srm",
+     "reason": "Flagsmith's SRM check gives p = 3.5e-05, below 0.001. The traffic split is not what was configured, so the result cannot be trusted.",
+     "observation_id": 138,
+     "as_of": "2026-11-26T16:05:15.898099Z",
+     "source": "flagsmith:get_experiment_results"
+    }
+   },
+   {
+    "seq": 32,
+    "at": "2026-11-26T16:05:47.880237Z",
+    "env_key": "PiQaCnbpT2zToM5jJPTqxg",
+    "experiment_id": 97,
+    "actor": "gavel",
+    "kind": "refusal",
+    "proposal_id": null,
+    "payload": {
+     "verdict": "insufficient_data",
+     "recommendation": "wait",
+     "winner_key": null,
+     "rule": "floors",
+     "reason": "control has n = 22 identities on onboarding_finished; the floor is 50 per arm.",
+     "observation_id": 139,
+     "as_of": "2026-11-26T16:05:16.432005Z",
+     "source": "flagsmith:get_experiment_results"
+    }
+   },
+   {
+    "seq": 33,
+    "at": "2026-11-26T16:05:50.421349Z",
+    "env_key": "PiQaCnbpT2zToM5jJPTqxg",
+    "experiment_id": 99,
+    "actor": "gavel",
+    "kind": "proposal_raised",
+    "proposal_id": 5,
+    "payload": {
+     "verdict": "losing",
+     "recommendation": "rollback",
+     "winner_key": "control",
+     "rule": "rollback",
+     "reason": null,
+     "observation_id": 141,
+     "as_of": "2026-11-26T16:05:17.064927Z",
+     "source": "flagsmith:get_experiment_results"
+    }
+   },
+   {
+    "seq": 34,
+    "at": "2026-11-26T16:05:51.410877Z",
+    "env_key": "PiQaCnbpT2zToM5jJPTqxg",
+    "experiment_id": 100,
+    "actor": "gavel",
+    "kind": "refusal",
+    "proposal_id": null,
+    "payload": {
+     "verdict": "invalid",
+     "recommendation": "investigate",
+     "winner_key": null,
+     "rule": "srm_unavailable",
+     "reason": "Every arm has enough data but Flagsmith returned no SRM value, so the split was not checked. This happens when the flag's default variant weights are 0, which creating an experiment sets.",
+     "observation_id": 142,
+     "as_of": "2026-11-26T16:05:17.523737Z",
+     "source": "flagsmith:get_experiment_results"
+    }
+   },
+   {
+    "seq": 35,
+    "at": "2026-11-26T16:10:39.896323Z",
+    "env_key": "PiQaCnbpT2zToM5jJPTqxg",
+    "experiment_id": 95,
+    "actor": "gavel",
+    "kind": "proposal_raised",
+    "proposal_id": 6,
+    "payload": {
+     "verdict": "winning",
+     "recommendation": "ship",
+     "winner_key": "bold",
+     "rule": "ship",
+     "reason": null,
+     "observation_id": 148,
+     "as_of": "2026-11-26T16:10:27.259215Z",
+     "source": "flagsmith:get_experiment_results"
+    }
+   }
+  ],
+  "/policy": {
+   "text": "# Stopping policy\n\nThis is the policy GAVEL applies to every running experiment. Edit it in plain English, then run `make policy`\n(or `uv run python -m gavel.policy.compiler`) to compile it, review the diff, and apply it. The watch loop only\nreads the compiled file, `policy/policy.compiled.json`. No model reads this file at runtime.\n\n1. Never act on a broken split. If Flagsmith's sample ratio mismatch check gives a p-value below 0.001, the experiment is invalid: investigate, do not ship.\n2. Never act on a contaminated experiment. If more than 25 identities have been quarantined for seeing more than one variant, the experiment is invalid.\n3. Wait for enough data. Every arm needs at least 50 identities, and for conversion metrics at least 5 conversions, before any decision.\n4. Never trust a split that cannot be checked. If every arm has enough data but Flagsmith returns no sample ratio mismatch value, the experiment is invalid.\n5. Guardrails come first. If any guardrail metric's chance to win is 10% or lower, meaning it is very likely getting worse, roll back to control, even if the primary metric is winning.\n6. Ship a winner. If a variant's chance to beat control on the primary metric is 95% or higher, propose shipping it.\n7. Roll back a loser. If every variant's chance to beat control on the primary metric is 5% or lower, propose rolling back to control.\n8. Do not run forever. If an experiment is still inconclusive after 14 days, propose stopping it and keeping control.\n",
+   "compiled": {
+    "version": 1,
+    "srm_alpha": 0.001,
+    "max_excluded_identities": 25,
+    "min_identities_per_arm": 50,
+    "min_conversions_per_arm": 5,
+    "guardrail_max_chance_to_win": 0.1,
+    "ship_threshold": 0.95,
+    "rollback_threshold": 0.05,
+    "max_duration_hours": 336.0,
+    "rules": {
+     "srm": "Never act on a broken split. If Flagsmith's sample ratio mismatch check gives a p-value below 0.001, the experiment is invalid: investigate, do not ship.",
+     "quarantine": "Never act on a contaminated experiment. If more than 25 identities have been quarantined for seeing more than one variant, the experiment is invalid.",
+     "floors": "Wait for enough data. Every arm needs at least 50 identities, and for conversion metrics at least 5 conversions, before any decision.",
+     "srm_unavailable": "Never trust a split that cannot be checked. If every arm has enough data but Flagsmith returns no sample ratio mismatch value, the experiment is invalid.",
+     "guardrail": "Guardrails come first. If any guardrail metric's chance to win is 10% or lower, meaning it is very likely getting worse, roll back to control, even if the primary metric is winning.",
+     "ship": "Ship a winner. If a variant's chance to beat control on the primary metric is 95% or higher, propose shipping it.",
+     "rollback": "Roll back a loser. If every variant's chance to beat control on the primary metric is 5% or lower, propose rolling back to control.",
+     "max_duration": "Do not run forever. If an experiment is still inconclusive after 14 days, propose stopping it and keeping control."
+    }
+   },
+   "compiled_hash": "79ddffea6ab1"
+  },
+  "/sim/status": {
+   "label": "Simulated traffic",
+   "scenarios": [
+    {
+     "flag": "checkout_cta",
+     "title": "Checkout button copy",
+     "story": "Healthy. Bold converts better; fast-forward pushes it past the ship threshold.",
+     "identities_sent": 1300
+    },
+    {
+     "flag": "pricing_banner",
+     "title": "Annual plan first on pricing",
+     "story": "Broken split. Reads above 95% but Flagsmith's SRM check says the data is unreliable.",
+     "identities_sent": 700
+    },
+    {
+     "flag": "onboarding_tooltip",
+     "title": "Onboarding video tooltip",
+     "story": "Underpowered. Too few identities for Flagsmith's documented floors.",
+     "identities_sent": 44
+    },
+    {
+     "flag": "search_ranking",
+     "title": "Semantic search ranking",
+     "story": "No real effect. Stays inconclusive until the policy's maximum duration says stop.",
+     "identities_sent": 600
+    },
+    {
+     "flag": "exit_popup",
+     "title": "Exit-intent discount popup",
+     "story": "Losing. The simulated popup converts at half control's rate; GAVEL proposes rolling back to control.",
+     "identities_sent": 700
+    },
+    {
+     "flag": "signup_form",
+     "title": "Three-field signup form",
+     "story": "Set up the usual way. Reads high, but Flagsmith's SRM check returns no value, so GAVEL refuses and shows the fix.",
+     "identities_sent": 700
+    }
+   ]
+  },
+  "/experiments/95/observations": [
+   {
+    "id": 137,
+    "observed_at": "2026-11-26T16:05:37.412066Z",
+    "as_of": "2026-11-26T16:05:15.328000Z",
+    "is_final": false,
+    "chance_to_win": {
+     "bold": 0.9338818303605023,
+     "subtle": 0.545941490150432
+    },
+    "lift": {
+     "bold": 0.47566873951238786,
+     "subtle": 0.028946178199909533
+    },
+    "ci_low": {
+     "bold": -0.14365497582835252,
+     "subtle": -0.4626188806011232
+    },
+    "ci_high": {
+     "bold": 1.0949924548531282,
+     "subtle": 0.5205112370009423
+    },
+    "srm_p_value": 0.11371677346576872,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   },
+   {
+    "id": 148,
+    "observed_at": "2026-11-26T16:10:38.940933Z",
+    "as_of": "2026-11-26T16:10:27.259215Z",
+    "is_final": false,
+    "chance_to_win": {
+     "bold": 0.9695745520261096,
+     "subtle": 0.592512839035736
+    },
+    "lift": {
+     "bold": 0.5111111111111111,
+     "subtle": 0.049999999999999906
+    },
+    "ci_low": {
+     "bold": -0.023281020908022643,
+     "subtle": -0.36877115711545483
+    },
+    "ci_high": {
+     "bold": 1.045503243130245,
+     "subtle": 0.4687711571154547
+    },
+    "srm_p_value": 0.2087598597110689,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   }
+  ],
+  "/experiments/96/observations": [
+   {
+    "id": 138,
+    "observed_at": "2026-11-26T16:05:43.793793Z",
+    "as_of": "2026-11-26T16:05:15.898099Z",
+    "is_final": false,
+    "chance_to_win": {
+     "annual_first": 0.9719756280617916
+    },
+    "lift": {
+     "annual_first": 0.7633928571428572
+    },
+    "ci_low": {
+     "annual_first": -0.01970056611183657
+    },
+    "ci_high": {
+     "annual_first": 1.546486280397551
+    },
+    "srm_p_value": 3.5374430605064176e-05,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   },
+   {
+    "id": 143,
+    "observed_at": "2026-11-26T16:10:27.996047Z",
+    "as_of": "2026-11-26T16:10:16.379662Z",
+    "is_final": false,
+    "chance_to_win": {
+     "annual_first": 0.9719756280617916
+    },
+    "lift": {
+     "annual_first": 0.7633928571428572
+    },
+    "ci_low": {
+     "annual_first": -0.01970056611183657
+    },
+    "ci_high": {
+     "annual_first": 1.546486280397551
+    },
+    "srm_p_value": 3.5374430605064176e-05,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   }
+  ],
+  "/experiments/97/observations": [
+   {
+    "id": 139,
+    "observed_at": "2026-11-26T16:05:46.913979Z",
+    "as_of": "2026-11-26T16:05:16.432005Z",
+    "is_final": false,
+    "chance_to_win": {
+     "video": null
+    },
+    "lift": {
+     "video": null
+    },
+    "ci_low": {
+     "video": null
+    },
+    "ci_high": {
+     "video": null
+    },
+    "srm_p_value": null,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   },
+   {
+    "id": 144,
+    "observed_at": "2026-11-26T16:10:29.231030Z",
+    "as_of": "2026-11-26T16:10:17.431627Z",
+    "is_final": false,
+    "chance_to_win": {
+     "video": null
+    },
+    "lift": {
+     "video": null
+    },
+    "ci_low": {
+     "video": null
+    },
+    "ci_high": {
+     "video": null
+    },
+    "srm_p_value": null,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   }
+  ],
+  "/experiments/98/observations": [
+   {
+    "id": 140,
+    "observed_at": "2026-11-26T16:05:48.335168Z",
+    "as_of": "2026-11-26T16:05:16.962328Z",
+    "is_final": false,
+    "chance_to_win": {
+     "semantic": 0.4636607680112342
+    },
+    "lift": {
+     "semantic": -0.019801980198019875
+    },
+    "ci_low": {
+     "semantic": -0.44529175730572185
+    },
+    "ci_high": {
+     "semantic": 0.4056877969096821
+    },
+    "srm_p_value": 0.8064959405073401,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   },
+   {
+    "id": 145,
+    "observed_at": "2026-11-26T16:10:30.312851Z",
+    "as_of": "2026-11-26T16:10:18.469836Z",
+    "is_final": false,
+    "chance_to_win": {
+     "semantic": 0.4636607680112342
+    },
+    "lift": {
+     "semantic": -0.019801980198019875
+    },
+    "ci_low": {
+     "semantic": -0.44529175730572185
+    },
+    "ci_high": {
+     "semantic": 0.4056877969096821
+    },
+    "srm_p_value": 0.8064959405073401,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   }
+  ],
+  "/experiments/99/observations": [
+   {
+    "id": 141,
+    "observed_at": "2026-11-26T16:05:49.430678Z",
+    "as_of": "2026-11-26T16:05:17.064927Z",
+    "is_final": false,
+    "chance_to_win": {
+     "popup": 9.988498917185007e-05
+    },
+    "lift": {
+     "popup": -0.48843930635838156
+    },
+    "ci_low": {
+     "popup": -0.7458322565387476
+    },
+    "ci_high": {
+     "popup": -0.23104635617801556
+    },
+    "srm_p_value": 0.7623688184698398,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   },
+   {
+    "id": 146,
+    "observed_at": "2026-11-26T16:10:31.554962Z",
+    "as_of": "2026-11-26T16:10:19.518649Z",
+    "is_final": false,
+    "chance_to_win": {
+     "popup": 9.988498917185007e-05
+    },
+    "lift": {
+     "popup": -0.48843930635838156
+    },
+    "ci_low": {
+     "popup": -0.7458322565387476
+    },
+    "ci_high": {
+     "popup": -0.23104635617801556
+    },
+    "srm_p_value": 0.7623688184698398,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   }
+  ],
+  "/experiments/100/observations": [
+   {
+    "id": 142,
+    "observed_at": "2026-11-26T16:05:50.832449Z",
+    "as_of": "2026-11-26T16:05:17.523737Z",
+    "is_final": false,
+    "chance_to_win": {
+     "three_fields": 0.9687945712920951
+    },
+    "lift": {
+     "three_fields": 0.6077621800165153
+    },
+    "ci_low": {
+     "three_fields": -0.03150691134051897
+    },
+    "ci_high": {
+     "three_fields": 1.2470312713735496
+    },
+    "srm_p_value": null,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   },
+   {
+    "id": 147,
+    "observed_at": "2026-11-26T16:10:32.605877Z",
+    "as_of": "2026-11-26T16:10:20.556990Z",
+    "is_final": false,
+    "chance_to_win": {
+     "three_fields": 0.9687945712920951
+    },
+    "lift": {
+     "three_fields": 0.6077621800165153
+    },
+    "ci_low": {
+     "three_fields": -0.03150691134051897
+    },
+    "ci_high": {
+     "three_fields": 1.2470312713735496
+    },
+    "srm_p_value": null,
+    "excluded_identities": 0,
+    "source": "flagsmith:get_experiment_results"
+   }
+  ],
+  "/proposals/5": {
+   "id": 5,
+   "experiment_id": 99,
+   "verdict": "losing",
+   "recommendation": "rollback",
+   "winner_key": "control",
+   "fired_rule": {
+    "id": "rollback",
+    "text": "Roll back a loser. If every variant's chance to beat control on the primary metric is 5% or lower, propose rolling back to control.",
+    "compiled": "every chance_to_win <= 0.05"
+   },
+   "evidence": [
+    {
+     "field": "srm_p_value",
+     "value": 0.7623688184698398,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "excluded_identities",
+     "value": 0,
+     "source": "flagsmith:get_experiment_exposures"
+    },
+    {
+     "field": "n.control",
+     "value": 354,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "conversions.control",
+     "value": 42.0,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "n.popup",
+     "value": 346,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "conversions.popup",
+     "value": 21.0,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "chance_to_win.popup",
+     "value": 9.988498917185007e-05,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "lift.popup",
+     "value": [
+      -0.48843930635838156,
+      -0.7458322565387476,
+      -0.23104635617801556
+     ],
+     "source": "flagsmith:get_experiment_results"
+    }
+   ],
+   "checks": [
+    {
+     "check": "split",
+     "status": "ok",
+     "detail": "SRM p = 0.76, at or above 0.001: users are split as configured."
+    },
+    {
+     "check": "quarantine",
+     "status": "ok",
+     "detail": "0 quarantined, limit 25."
+    },
+    {
+     "check": "floors",
+     "status": "ok",
+     "detail": "Every arm has at least 50 identities and 5 conversions."
+    },
+    {
+     "check": "guardrails",
+     "status": "skipped",
+     "detail": "This experiment has no guardrail metrics."
+    },
+    {
+     "check": "primary",
+     "status": "decided",
+     "detail": "Every variant is at or below 5% chance to beat control."
+    },
+    {
+     "check": "duration",
+     "status": "not_reached",
+     "detail": "Not checked: an earlier check decided."
+    }
+   ],
+   "observation_id": 141,
+   "explanation": {
+    "text": "Every variant is very likely worse than control. Proposing to roll back to control and remove the variants."
+   },
+   "planned_calls": [
+    {
+     "step": "complete",
+     "kind": "flagsmith",
+     "method": "POST",
+     "path": "/api/v1/environments/PiQaCnbpT2zToM5jJPTqxg/experiments/99/complete/",
+     "body": {
+      "rollout_decision": "control"
+     },
+     "undo": {
+      "what": "Completing cannot be reopened. To serve the experiment's split again, set the flag's default weights back to it:",
+      "cli": "flagsmith flag update exit_popup --project 1 --environment PiQaCnbpT2zToM5jJPTqxg --weight popup=50 --yes"
+     }
+    },
+    {
+     "step": "pr",
+     "kind": "git",
+     "method": "GIT",
+     "path": "demo-app",
+     "body": {
+      "flag": "exit_popup",
+      "keep": "control",
+      "delete": [
+       "popup"
+      ]
+     },
+     "undo": {
+      "what": "Close the cleanup pull request without merging. Nothing reaches main until someone merges it.",
+      "cli": null
+     },
+     "branch": "gavel/exit_popup-keep-control-p5"
+    }
+   ],
+   "stopped_because": null,
+   "followups": [
+    {
+     "what": "final_refresh",
+     "by": "watch loop",
+     "when": "2026-11-26T16:15:18.515787Z",
+     "calls": [
+      "POST .../results/refresh/",
+      "POST .../exposures/refresh/"
+     ],
+     "why": "Completing does not compute results; the next allowed refresh does (docs/SPIKE.md, finding 4)."
+    }
+   ],
+   "status": "open",
+   "created_at": "2026-11-26T16:05:50.412947Z",
+   "policy_hash": "79ddffea6ab1",
+   "current_policy_hash": "79ddffea6ab1",
+   "log": [
+    {
+     "seq": 33,
+     "at": "2026-11-26T16:05:50.421349Z",
+     "env_key": "PiQaCnbpT2zToM5jJPTqxg",
+     "experiment_id": 99,
+     "actor": "gavel",
+     "kind": "proposal_raised",
+     "proposal_id": 5,
+     "payload": {
+      "verdict": "losing",
+      "recommendation": "rollback",
+      "winner_key": "control",
+      "rule": "rollback",
+      "reason": null,
+      "observation_id": 141,
+      "as_of": "2026-11-26T16:05:17.064927Z",
+      "source": "flagsmith:get_experiment_results"
+     }
+    }
+   ],
+   "pr": null,
+   "as_of": "2026-11-26T16:05:17.064927Z",
+   "github": {
+    "url": "https://github.com/RAK2315/gavel-demo-storefront/issues/3",
+    "number": 3,
+    "approvers": [
+     "rak2315"
+    ]
+   }
+  },
+  "/proposals/6": {
+   "id": 6,
+   "experiment_id": 95,
+   "verdict": "winning",
+   "recommendation": "ship",
+   "winner_key": "bold",
+   "fired_rule": {
+    "id": "ship",
+    "text": "Ship a winner. If a variant's chance to beat control on the primary metric is 95% or higher, propose shipping it.",
+    "compiled": "best chance_to_win >= 0.95"
+   },
+   "evidence": [
+    {
+     "field": "srm_p_value",
+     "value": 0.2087598597110689,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "excluded_identities",
+     "value": 0,
+     "source": "flagsmith:get_experiment_exposures"
+    },
+    {
+     "field": "n.control",
+     "value": 450,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "conversions.control",
+     "value": 45.0,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "n.bold",
+     "value": 450,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "conversions.bold",
+     "value": 68.0,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "n.subtle",
+     "value": 400,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "conversions.subtle",
+     "value": 42.0,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "chance_to_win.bold",
+     "value": 0.9695745520261096,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "lift.bold",
+     "value": [
+      0.5111111111111111,
+      -0.023281020908022643,
+      1.045503243130245
+     ],
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "chance_to_win.subtle",
+     "value": 0.592512839035736,
+     "source": "flagsmith:get_experiment_results"
+    },
+    {
+     "field": "lift.subtle",
+     "value": [
+      0.049999999999999906,
+      -0.36877115711545483,
+      0.4687711571154547
+     ],
+     "source": "flagsmith:get_experiment_results"
+    }
+   ],
+   "checks": [
+    {
+     "check": "split",
+     "status": "ok",
+     "detail": "SRM p = 0.21, at or above 0.001: users are split as configured."
+    },
+    {
+     "check": "quarantine",
+     "status": "ok",
+     "detail": "0 quarantined, limit 25."
+    },
+    {
+     "check": "floors",
+     "status": "ok",
+     "detail": "Every arm has at least 50 identities and 5 conversions."
+    },
+    {
+     "check": "guardrails",
+     "status": "skipped",
+     "detail": "This experiment has no guardrail metrics."
+    },
+    {
+     "check": "primary",
+     "status": "decided",
+     "detail": "bold has 97.0% chance to beat control, at or above 95%."
+    },
+    {
+     "check": "duration",
+     "status": "not_reached",
+     "detail": "Not checked: an earlier check decided."
+    }
+   ],
+   "observation_id": 148,
+   "explanation": {
+    "text": "bold has a 97.0% chance to beat control, lift +51.1% (95% interval -2.3% to +104.6%). Rule fired: best chance_to_win >= 0.95. Proposing to roll bold to 100%, complete the experiment, and open a cleanup PR."
+   },
+   "planned_calls": [
+    {
+     "step": "complete",
+     "kind": "flagsmith",
+     "method": "POST",
+     "path": "/api/v1/environments/PiQaCnbpT2zToM5jJPTqxg/experiments/95/complete/",
+     "body": {
+      "rollout_decision": "variant",
+      "rollout_variant": 128
+     },
+     "undo": {
+      "what": "Completing cannot be reopened. To serve the experiment's split again, set the flag's default weights back to it:",
+      "cli": "flagsmith flag update checkout_cta --project 1 --environment PiQaCnbpT2zToM5jJPTqxg --weight bold=33 --weight subtle=33 --yes"
+     }
+    },
+    {
+     "step": "pr",
+     "kind": "git",
+     "method": "GIT",
+     "path": "demo-app",
+     "body": {
+      "flag": "checkout_cta",
+      "keep": "bold",
+      "delete": [
+       "control",
+       "subtle"
+      ]
+     },
+     "undo": {
+      "what": "Close the cleanup pull request without merging. Nothing reaches main until someone merges it.",
+      "cli": null
+     },
+     "branch": "gavel/checkout_cta-keep-bold-p6"
+    }
+   ],
+   "stopped_because": null,
+   "followups": [
+    {
+     "what": "final_refresh",
+     "by": "watch loop",
+     "when": "2026-11-26T16:15:26.775995Z",
+     "calls": [
+      "POST .../results/refresh/",
+      "POST .../exposures/refresh/"
+     ],
+     "why": "Completing does not compute results; the next allowed refresh does (docs/SPIKE.md, finding 4)."
+    }
+   ],
+   "status": "open",
+   "created_at": "2026-11-26T16:10:39.893321Z",
+   "policy_hash": "79ddffea6ab1",
+   "current_policy_hash": "79ddffea6ab1",
+   "log": [
+    {
+     "seq": 35,
+     "at": "2026-11-26T16:10:39.896323Z",
+     "env_key": "PiQaCnbpT2zToM5jJPTqxg",
+     "experiment_id": 95,
+     "actor": "gavel",
+     "kind": "proposal_raised",
+     "proposal_id": 6,
+     "payload": {
+      "verdict": "winning",
+      "recommendation": "ship",
+      "winner_key": "bold",
+      "rule": "ship",
+      "reason": null,
+      "observation_id": 148,
+      "as_of": "2026-11-26T16:10:27.259215Z",
+      "source": "flagsmith:get_experiment_results"
+     }
+    }
+   ],
+   "pr": null,
+   "as_of": "2026-11-26T16:10:27.259215Z",
+   "github": {
+    "url": "https://github.com/RAK2315/gavel-demo-storefront/issues/4",
+    "number": 4,
+    "approvers": [
+     "rak2315"
+    ]
+   }
+  }
+ }
+}

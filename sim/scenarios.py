@@ -1,4 +1,4 @@
-"""The five demo experiments. Every number here is an input to simulated traffic, never a displayed statistic.
+"""The six demo experiments. Every number here is an input to simulated traffic, never a displayed statistic.
 
 Conversion rates are applied as exact proportions per arm (not coin flips), so a reset gives the same
 outcome every time even though Flagsmith re-buckets identities when the flags are recreated.
@@ -55,5 +55,18 @@ SCENARIOS = {
         "seed_identities": 700,
         "drop_control_exposures": 0.0,
         "story": "Losing. The simulated popup converts at half control's rate; GAVEL proposes rolling back to control.",
+    },
+    "signup_form": {
+        "title": "Three-field signup form",
+        "hypothesis": "A three-field signup form raises completed signups.",
+        "variants": ["three_fields"],
+        "event": "signup_completed",
+        "rates": {"control": 0.10, "three_fields": 0.16},
+        "seed_identities": 700,
+        "drop_control_exposures": 0.0,
+        # Set up the usual way: the seed leaves the default weights at the 0 that creating the experiment wrote.
+        "restore_default_weights": False,
+        "story": "Set up the usual way. Reads high, but Flagsmith's SRM check returns no value, so GAVEL refuses "
+                 "and shows the fix.",
     },
 }

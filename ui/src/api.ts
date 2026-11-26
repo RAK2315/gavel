@@ -90,6 +90,21 @@ export interface Timeline {
   pr_opened: string | null;
 }
 
+export interface SetupItem {
+  check: string;
+  level: "warn" | "info";
+  title: string;
+  detail: string;
+  fix: string | null;
+  finding: string;
+  fix_run_by_gavel: false;
+}
+
+export interface Undo {
+  what: string;
+  cli: string | null;
+}
+
 export interface Experiment {
   id: number;
   name: string;
@@ -103,6 +118,7 @@ export interface Experiment {
   latest: Latest | null;
   decision: Decision;
   explanation: { text: string };
+  setup: SetupItem[];
   open_proposal_id: number | null;
   last_proposal: {
     id: number;
@@ -114,6 +130,7 @@ export interface Experiment {
     srm_p_value_when_decided: number | null;
     stopped_because: StoppedBecause | null;
     timeline: Timeline;
+    undo: (Undo & { step: "complete" | "pr" })[];
   } | null;
   cleanup_pr: CleanupPr | null;
   next_refresh_at: string | null;
@@ -149,6 +166,7 @@ export interface PlannedCall {
   path: string;
   body: unknown;
   branch?: string;
+  undo?: Undo;
 }
 
 export interface Followup {
@@ -190,6 +208,7 @@ export interface Proposal {
   log: LogRow[];
   pr: CleanupPr | null;
   as_of: string | null;
+  github: { url: string; number: number; approvers: string[] } | null;
 }
 
 export interface Health {
@@ -197,6 +216,7 @@ export interface Health {
   mcp: "ok" | "unreachable";
   env_key: string;
   actions: ActionsState;
+  replay?: { recorded_at: string; note: string };
   watcher: { last_tick_at: string | null; running: boolean; error: { code: string; message: string } | null };
 }
 

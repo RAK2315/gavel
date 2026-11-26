@@ -9,13 +9,14 @@ import logging
 from gavel import times
 from gavel.config import Settings
 from gavel.executor import plan_calls
-from gavel.flagsmith import reads, switch
+from gavel.flagsmith import admin, reads, switch
 from gavel.flagsmith.refresh import last_refresh, next_allowed, refresh_due
 from gavel.flagsmith.types import FlagsmithRefused, FlagsmithUnavailable
 from gavel.flagsmith.writes import Writer
 from gavel.policy import templates
 from gavel.policy.engine import Snapshot, evaluate
 from gavel.policy.schema import load_compiled
+from gavel.policy.setup_check import check_setup, weights_by_key
 from gavel.store import Store
 
 log = logging.getLogger("gavel.watcher")
@@ -105,6 +106,11 @@ class Watcher:
             exp = await reader.experiment(env, exp_id)
         snapshot = Snapshot(exp, latest["results"] if latest else None, latest["exposures"] if latest else None)
         decision = evaluate(snapshot, policy, now)
+        weights = None
+        if exp["status"] == "running":
+            weights = weights_by_key(exp, await admin.default_weights(settings.api_url, settings.org_api_key, env,
+                                                                       exp["feature"]["id"]))
+        setup = check_setup(exp, weights, settings.project_id, env)
         if exp["status"] == "running" and latest:
             self._handle(env, exp, decision, latest, phash, settings)
         elif (stale := self.store.open_proposal(env, exp_id)) is not None:
@@ -113,7 +119,7 @@ class Watcher:
                            proposal_id=stale["id"], env_key=env, experiment_id=exp_id)
         return {"experiment": exp, "decision": decision, "observation_id": latest["id"] if latest else None,
                 "next_refresh_at": next_allowed(self.store, env, exp_id),
-                "explanation": {"text": templates.explain(decision)}}
+                "explanation": {"text": templates.explain(decision)}, "setup": setup}
 
     def _handle(self, env, exp, decision, obs, phash, settings) -> None:
         exp_id = exp["id"]
@@ -132,7 +138,7 @@ class Watcher:
             rejected_here = latest_p and latest_p["status"] == "rejected" and latest_p["observation_id"] == obs["id"]
             if same or busy or rejected_here:
                 return
-            calls = plan_calls(env, exp, decision)
+            calls = plan_calls(env, exp, decision, settings.project_id)
             pid = self.store.add_proposal(env, exp_id, obs["id"], decision, calls, phash)
             self.store.log("proposal_raised", _summary(decision, obs), proposal_id=pid, env_key=env, experiment_id=exp_id)
             return

@@ -1,4 +1,4 @@
-"""Recreate the demo from scratch: a fresh environment, five flags, five running experiments, simulated traffic.
+"""Recreate the demo from scratch: a fresh environment, six flags, six running experiments, simulated traffic.
 Also makes sure GAVEL's own off switch exists and is on: flag gavel_actions_enabled in environment "gavel control".
 
 Flags and keyed variants are created with the Flagsmith CLI (container), and the CLI also restores the default
@@ -126,6 +126,9 @@ def main() -> None:
 
     print("5. Restore default variant weights through the CLI (Flagsmith zeroes them at experiment create)")
     for flag, sc in SCENARIOS.items():
+        if not sc.get("restore_default_weights", True):
+            print(f"  {flag}: left at 0 on purpose (the setup check should spot it)")
+            continue
         weights = [a for v, w in split_for(sc["variants"]).items() for a in ("--weight", f"{v}={w}")]
         cli(env, "flag", "update", flag, "--project", project, "--environment", E, *weights, "--yes")
         fs = admin.call("GET", f"/environments/{E}/featurestates/?feature={features[flag]['id']}")["results"][0]

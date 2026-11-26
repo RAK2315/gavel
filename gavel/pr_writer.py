@@ -152,4 +152,10 @@ def close_demo_prs(app: Path, remote: str) -> list[str]:
     for url in urls:
         subprocess.run(["gh", "pr", "close", url, "--delete-branch", "--comment", "Closed by a demo reset."],
                        cwd=app, capture_output=True, text=True)
-    return urls
+    # Proposal issues from the GitHub approval path belong to the old demo environment too.
+    issues = subprocess.run(["gh", "issue", "list", "--state", "open", "--search", "GAVEL proposal in:title", "--json",
+                             "url", "--jq", ".[].url"], cwd=app, capture_output=True, text=True).stdout.split()
+    for url in issues:
+        subprocess.run(["gh", "issue", "close", url, "--comment", "Closed by a demo reset."],
+                       cwd=app, capture_output=True, text=True)
+    return urls + issues

@@ -149,3 +149,21 @@ class Store:
         if row:
             row["payload"] = json.loads(row.pop("payload_json"))
         return row
+
+    # GitHub issues that mirror proposals
+
+    def add_github_issue(self, proposal_id: int, repo: str, number: int, url: str) -> None:
+        self._run("INSERT OR IGNORE INTO github_issue (proposal_id, repo, number, url) VALUES (?, ?, ?, ?)",
+                  (proposal_id, repo, number, url))
+
+    def github_issue(self, proposal_id: int) -> dict | None:
+        return self._one("SELECT * FROM github_issue WHERE proposal_id=?", (proposal_id,))
+
+    def open_github_issues(self) -> list[dict]:
+        return self._all("SELECT * FROM github_issue WHERE closed=0 ORDER BY proposal_id")
+
+    def update_github_issue(self, proposal_id: int, **fields) -> None:
+        allowed = {"last_comment_id", "reported_status", "closed"}
+        sets = [f"{k}=?" for k in fields if k in allowed]
+        self._run(f"UPDATE github_issue SET {', '.join(sets)} WHERE proposal_id=?",
+                  (*(fields[k] for k in fields if k in allowed), proposal_id))
