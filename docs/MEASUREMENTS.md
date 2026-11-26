@@ -11,7 +11,7 @@ Every number the README, the console copy or the demo script states, and where i
 | `srm_p_value` with weights restored | 0.107; earlier run 0.370 and 0.326 | f1 log; spike/verify_v2295_log.txt |
 | `complete/` without a body | HTTP 400 `{"rollout_decision":["This field is required."]}` | spike/repro/logs/f2_complete_requires_rollout_decision.txt |
 | Served after a `variant` decision | 200 of 200 new identities got the variant | f2 log |
-| Final `srm_p_value` after completion | `null` in four runs (0.933, 0.812, 0.914 while running; 0.659 in the live demo) | f3 and f4 logs; spike/verify_v2295_log.txt; evidence/run-checkout_cta-p2.md |
+| Final `srm_p_value` after completion | `null` in four runs (0.933, 0.812, 0.914 while running; 0.971 in the live demo) | f3 and f4 logs; spike/verify_v2295_log.txt; evidence/run-checkout_cta-p4.md |
 | Results after completion, no refresh | unchanged `as_of`, `is_final: false` at 5 s and 60 s | spike/repro/logs/f4_complete_does_not_compute.txt |
 | Non-cohort identities, 50% rollout | 201 / 59 / 40 of 300 with zeroed defaults; 110 / 100 / 90 after restore | spike/repro/logs/f5_weight_restore_outside_cohort.txt |
 | A reset where Flagsmith's own bucketing failed SRM | search_ranking 341 / 259 of 600, `srm_p_value` 0.00082 | docs/SPIKE.md (observed during a smoke-test reset) |
