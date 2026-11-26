@@ -1,0 +1,111 @@
+{
+ "source": "experiment and results are real MCP reads from the seeded demo on 2026-11-18; exposures is a minimal copy (excluded_identities 0, as read for pricing_banner)",
+ "experiment": {
+  "id": 4,
+  "feature": {
+   "id": 6,
+   "name": "search_ranking",
+   "type": "MULTIVARIATE",
+   "initial_value": "control",
+   "multivariate_options": [
+    {
+     "id": 8,
+     "uuid": "2f18efa3-efaa-4279-b7b0-bdfb1d063ec9",
+     "type": "unicode",
+     "integer_value": null,
+     "string_value": "semantic",
+     "boolean_value": null,
+     "default_percentage_allocation": 50.0,
+     "key": "semantic"
+    }
+   ]
+  },
+  "name": "Semantic search ranking",
+  "hypothesis": "Semantic ranking raises search result clicks.",
+  "status": "running",
+  "metrics": [
+   {
+    "id": 4,
+    "metric": 4,
+    "metric_name": "search_result_clicked",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase",
+    "created_at": "2026-11-18T13:17:24.471023Z"
+   }
+  ],
+  "created_at": "2026-11-18T13:17:24.470292Z",
+  "updated_at": "2026-11-18T13:17:24.727602Z",
+  "started_at": "2026-11-18T13:17:24.726428Z",
+  "ended_at": null
+ },
+ "results": {
+  "as_of": "2026-11-18T13:18:16.721923Z",
+  "last_error_at": null,
+  "refresh_requested_at": "2026-11-18T13:18:16.434214Z",
+  "payload": {
+   "metrics": [
+    {
+     "variants": {
+      "control": {
+       "n": 286,
+       "sum": 34.0,
+       "sum_squares": 34.0
+      },
+      "semantic": {
+       "n": 314,
+       "sum": 38.0,
+       "sum_squares": 38.0
+      }
+     },
+     "inference": {
+      "semantic": {
+       "lift": 0.017984263769201963,
+       "ci_low": -0.42462550772481067,
+       "ci_high": 0.46059403526321463,
+       "chance_to_win": 0.531737371359887
+      }
+     },
+     "metric_id": 4,
+     "conversions_timeseries": {
+      "points": [
+       {
+        "bucket": "2026-11-18T13:00:00+00:00",
+        "converted_identities": {
+         "control": 34,
+         "semantic": 38
+        }
+       }
+      ],
+      "granularity": "hour"
+     }
+    }
+   ],
+   "srm_p_value": 0.25299906147468426,
+   "exposures_timeseries": {
+    "points": [
+     {
+      "bucket": "2026-11-18T13:00:00+00:00",
+      "new_identities": {
+       "control": 286,
+       "semantic": 314
+      }
+     }
+    ],
+    "granularity": "hour"
+   }
+  },
+  "is_final": false
+ },
+ "exposures": {
+  "as_of": "2026-11-18T13:18:16.721923Z",
+  "payload": {
+   "timeseries": {
+    "points": [],
+    "granularity": "hour"
+   },
+   "excluded_identities": 0
+  },
+  "is_final": false
+ }
+}

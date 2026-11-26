@@ -1,0 +1,234 @@
+throttled, waiting 47.0
+throttled, waiting 300.0
+computed 0.13s after refresh accepted; as_of=2026-11-16T13:29:00.741281Z
+srm_p_value: 0.000147005090524305
+variants: {'blue': {'n': 119, 'sum': 33.0, 'sum_squares': 33.0}, 'green': {'n': 107, 'sum': 6.0, 'sum_squares': 6.0}, 'control': {'n': 66, 'sum': 7.0, 'sum_squares': 7.0}}
+inference: {"blue": {"lift": 1.6146458583433372, "ci_low": -0.38168864282732295, "ci_high": 3.6109803595139973, "chance_to_win": 0.9435428649954852}, "green": {"lift": -0.47129506008010685, "ci_low": -1.0278599705741864, "ci_high": 0.08526985041397278, "chance_to_win": 0.048489116285700185}}
+exposures: {"timeseries": {"points": [{"bucket": "2026-11-16T13:00:00+00:00", "new_identities": {"blue": 119, "green": 107, "control": 66}}], "granularity": "hour"}, "excluded_identities": 10}
+=== b post-complete ===
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+throttled, waiting 10.0
+Traceback (most recent call last):
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\http\client.py", line 1278, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\http\client.py", line 1038, in _send_output
+    self.send(msg)
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\http\client.py", line 976, in send
+    self.connect()
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /api/v1/environments/RmsEyFRKFnoYxNoE5kw8Yk/experiments/2/results/refresh/ (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Projects\30. toggle wars\spike\05_wait_refresh.py", line 15, in <module>
+    r = requests.post(f"{root}/results/refresh/", headers=H)
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /api/v1/environments/RmsEyFRKFnoYxNoE5kw8Yk/experiments/2/results/refresh/ (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))

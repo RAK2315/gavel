@@ -1,0 +1,82 @@
+# Flagsmith self-hosted (upstream compose, trimmed) plus the official Flagsmith MCP server.
+# Images are pinned by digest to the exact build GAVEL was tested against: Flagsmith 2.295.2 (plan/02-stack.md).
+
+x-flagsmith-image: &flagsmith-image docker.flagsmith.com/flagsmith/flagsmith@sha256:48905c664152d8ae2c843ec9cee72ff197e7caff6e91b959bb851a235915ea35
+
+x-flagsmith-env: &flagsmith-env
+  DATABASE_URL: postgresql://postgres:password@postgres:5432/flagsmith
+  USE_POSTGRES_FOR_ANALYTICS: 'true'
+  ENVIRONMENT: production
+  DJANGO_ALLOWED_HOSTS: '*'
+  FLAGSMITH_DOMAIN: localhost:8000
+  DJANGO_SECRET_KEY: local-demo-only
+  WAREHOUSE_CREDENTIALS_SECRET: local-demo-only
+  TASK_RUN_METHOD: TASK_PROCESSOR
+  PROMETHEUS_ENABLED: 'true'
+  # Experimentation is beta; this stores SDK events in the Postgres database above.
+  EXPERIMENTATION_ENABLED: 'true'
+
+name: gavel
+
+volumes:
+  pgdata:
+
+services:
+  postgres:
+    image: postgres@sha256:934be6ae0a5bce0f607a5edc437e6bd606c074e595c28d4897845d6502823104
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: flagsmith
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -d flagsmith -U postgres']
+      interval: 2s
+      timeout: 2s
+      retries: 20
+      start_period: 20s
+
+  migrate-db:
+    image: *flagsmith-image
+    command: [migrate]
+    environment:
+      <<: *flagsmith-env
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  flagsmith:
+    image: *flagsmith-image
+    command: [serve]
+    environment:
+      <<: *flagsmith-env
+    ports:
+      - 8000:8000
+    restart: unless-stopped
+    depends_on:
+      migrate-db:
+        condition: service_completed_successfully
+
+  flagsmith-task-processor:
+    image: *flagsmith-image
+    command: [run-task-processor]
+    environment:
+      <<: *flagsmith-env
+    restart: unless-stopped
+    depends_on:
+      migrate-db:
+        condition: service_completed_successfully
+
+  mcp:
+    image: flagsmith/flagsmith-mcp@sha256:38f91af3c006e5790cfb697086753743d7ad00065a65d55a7680feb43a79b59d
+    environment:
+      FLAGSMITH_API_URL: http://flagsmith:8000
+      MCP_SERVER_URL: http://127.0.0.1:8002
+    ports:
+      - 8002:8000
+    restart: unless-stopped
+    depends_on:
+      - flagsmith

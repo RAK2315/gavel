@@ -1,0 +1,35 @@
+23:37:52 Flagsmith at http://127.0.0.1:8000
+23:37:52 POST /api/v1/environments/ -> 201  body={"name": "repro-f2_complete_requires_rollout_decision-1795457272", "project": 1}
+23:37:53 POST /api/v1/environments/MVProiMhxyNfBFpGgDpckb/warehouse-connections/ -> 201  body={"warehouse_type": "postgres", "name": "flagsmith-db", "config": {"source": "flagsmith_database"}}
+23:37:53 fresh environment MVProiMhxyNfBFpGgDpckb
+23:37:53 POST /api/v1/projects/1/features/ -> 201  body={"name": "repro_ship_57272", "type": "STANDARD", "initial_value": "control", "default_enabled": true}
+23:37:53 POST /api/v1/projects/1/features/60/mv-options/ -> 201  body={"type": "unicode", "string_value": "blue", "key": "blue", "default_percentage_allocation": 0, "feature": 60}
+23:37:53 POST /api/v1/projects/1/features/60/mv-options/ -> 201  body={"type": "unicode", "string_value": "green", "key": "green", "default_percentage_allocation": 0, "feature": 60}
+23:37:54 GET /api/v1/environments/MVProiMhxyNfBFpGgDpckb/featurestates/?feature=60 -> 200
+23:37:54 PUT /api/v1/environments/MVProiMhxyNfBFpGgDpckb/featurestates/218/ -> 200  body={"id": 218, "feature": 60, "environment": 16, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 300, "multivariate_feature_option": 78, "percentage_allocation": 33}, {"id": 346, "multivariate_feature_option": 83, "percentage_allocation": 33}]}
+23:37:54 GET /api/v1/environments/MVProiMhxyNfBFpGgDpckb/featurestates/?feature=60 -> 200
+23:37:54 [ship] default weights before the experiment exists: {78: 33.0, 83: 33.0}
+23:37:54 POST /api/v1/environments/MVProiMhxyNfBFpGgDpckb/experiment-metrics/ -> 201  body={"name": "purchase_ship_57272", "aggregation": "occurrence", "direction": "up", "definition": {"version": 1, "event": "purchase_ship"}}
+23:37:55 POST /api/v1/environments/MVProiMhxyNfBFpGgDpckb/experiments/ -> 201  body={"feature": 60, "name": "repro ship", "hypothesis": "repro", "metrics": [{"metric": 59, "expected_direction": "increase"}], "experiment_rollout": {"enabled": true, "rollout_percentage": 100, "feature_state_value": {"type": "string", "value": "control"}, "multivariate_feature_state_values": [{"multivariate_feature_option": 78, "percentage_allocation": 33}, {"multivariate_feature_option": 83, "percentage_allocation": 33}]}}
+23:37:55 GET /api/v1/environments/MVProiMhxyNfBFpGgDpckb/featurestates/?feature=60 -> 200
+23:37:55 [ship] default weights after experiment create: {78: 0.0, 83: 0.0}
+23:37:55 POST /api/v1/environments/MVProiMhxyNfBFpGgDpckb/experiments/59/start/ -> 200
+23:37:55 GET /api/v1/environments/MVProiMhxyNfBFpGgDpckb/featurestates/?feature=60 -> 200
+23:37:55 [ship] default weights after start: {78: 0.0, 83: 0.0}
+23:37:56 GET /api/v1/environments/MVProiMhxyNfBFpGgDpckb/featurestates/?feature=60 -> 200
+23:37:56 PUT /api/v1/environments/MVProiMhxyNfBFpGgDpckb/featurestates/218/ -> 200  body={"id": 218, "feature": 60, "environment": 16, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 300, "multivariate_feature_option": 78, "percentage_allocation": 33}, {"id": 346, "multivariate_feature_option": 83, "percentage_allocation": 33}]}
+23:38:13 [ship] served before complete, 200 identities: {'blue': 63, 'control': 72, 'green': 65}
+23:38:13 POST /api/v1/environments/MVProiMhxyNfBFpGgDpckb/experiments/59/complete/ -> 400
+    response={"rollout_decision":["This field is required."]}
+23:38:13 [ship] RESULT complete/ without a body is refused (response above)
+23:38:14 POST /api/v1/environments/MVProiMhxyNfBFpGgDpckb/experiments/59/complete/ -> 200  body={"rollout_decision": "variant", "rollout_variant": 78}
+23:38:14 GET /api/v1/environments/MVProiMhxyNfBFpGgDpckb/experiments/59/ -> 200
+23:38:14 [ship] RESULT experiment after complete: {"status": "completed", "rollout_decision": "variant", "rollout_variant": 78, "experiment_rollout": null, "ended_at": "2026-11-23T18:08:14.494430Z"}
+23:38:14 GET /api/v1/environments/MVProiMhxyNfBFpGgDpckb/featurestates/?feature=60 -> 200
+23:38:14 [ship] RESULT default weights after complete: {78: 100.0, 83: 0.0} (blue is 78)
+23:38:27 [ship] RESULT served after complete, 200 new identities: {'blue': 200}
+23:38:27 POST /api/v1/environments/MVProiMhxyNfBFpGgDpckb/experiments/59/complete/ -> 400  body={"rollout_decision": "variant", "rollout_variant": 78}
+    response={"detail":"Unable to transition experiment status."}
+23:38:27 [ship] a second complete is refused (response above)
+23:38:28 DELETE /api/v1/environments/MVProiMhxyNfBFpGgDpckb/ -> 204
+23:38:28 done; environment deleted

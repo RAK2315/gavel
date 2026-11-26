@@ -1,0 +1,111 @@
+{
+ "source": "experiment and results are real MCP reads from the seeded demo on 2026-11-18; exposures is a minimal copy (excluded_identities 0, as read for pricing_banner)",
+ "experiment": {
+  "id": 2,
+  "feature": {
+   "id": 4,
+   "name": "pricing_banner",
+   "type": "MULTIVARIATE",
+   "initial_value": "control",
+   "multivariate_options": [
+    {
+     "id": 6,
+     "uuid": "e854966b-d6a6-44b5-a80a-08ebbfab8914",
+     "type": "unicode",
+     "integer_value": null,
+     "string_value": "annual_first",
+     "boolean_value": null,
+     "default_percentage_allocation": 50.0,
+     "key": "annual_first"
+    }
+   ]
+  },
+  "name": "Annual plan first on pricing",
+  "hypothesis": "Showing the annual plan first raises plan purchases.",
+  "status": "running",
+  "metrics": [
+   {
+    "id": 2,
+    "metric": 2,
+    "metric_name": "plan_purchased",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase",
+    "created_at": "2026-11-18T13:17:23.489517Z"
+   }
+  ],
+  "created_at": "2026-11-18T13:17:23.488945Z",
+  "updated_at": "2026-11-18T13:17:23.684628Z",
+  "started_at": "2026-11-18T13:17:23.683657Z",
+  "ended_at": null
+ },
+ "results": {
+  "as_of": "2026-11-18T13:18:15.725075Z",
+  "last_error_at": null,
+  "refresh_requested_at": "2026-11-18T13:18:15.640185Z",
+  "payload": {
+   "metrics": [
+    {
+     "variants": {
+      "control": {
+       "n": 169,
+       "sum": 17.0,
+       "sum_squares": 17.0
+      },
+      "annual_first": {
+       "n": 240,
+       "sum": 41.0,
+       "sum_squares": 41.0
+      }
+     },
+     "inference": {
+      "annual_first": {
+       "lift": 0.6982843137254903,
+       "ci_low": -0.20430304386539122,
+       "ci_high": 1.6008716713163718,
+       "chance_to_win": 0.935280889721541
+      }
+     },
+     "metric_id": 2,
+     "conversions_timeseries": {
+      "points": [
+       {
+        "bucket": "2026-11-18T13:00:00+00:00",
+        "converted_identities": {
+         "control": 17,
+         "annual_first": 41
+        }
+       }
+      ],
+      "granularity": "hour"
+     }
+    }
+   ],
+   "srm_p_value": 0.0004468880335217654,
+   "exposures_timeseries": {
+    "points": [
+     {
+      "bucket": "2026-11-18T13:00:00+00:00",
+      "new_identities": {
+       "control": 169,
+       "annual_first": 240
+      }
+     }
+    ],
+    "granularity": "hour"
+   }
+  },
+  "is_final": false
+ },
+ "exposures": {
+  "as_of": "2026-11-18T13:18:15.725075Z",
+  "payload": {
+   "timeseries": {
+    "points": [],
+    "granularity": "hour"
+   },
+   "excluded_identities": 0
+  },
+  "is_final": false
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "source": "experiment and results are real MCP reads from the seeded demo on 2026-11-18; exposures is a minimal copy (excluded_identities 0, as read for pricing_banner)",
+ "experiment": {
+  "id": 1,
+  "feature": {
+   "id": 3,
+   "name": "checkout_cta",
+   "type": "MULTIVARIATE",
+   "initial_value": "control",
+   "multivariate_options": [
+    {
+     "id": 4,
+     "uuid": "6a76909d-0723-4815-b7de-5ffb7b567f33",
+     "type": "unicode",
+     "integer_value": null,
+     "string_value": "bold",
+     "boolean_value": null,
+     "default_percentage_allocation": 33.0,
+     "key": "bold"
+    },
+    {
+     "id": 5,
+     "uuid": "766bda31-0f4d-44db-94c4-1ee67d609501",
+     "type": "unicode",
+     "integer_value": null,
+     "string_value": "subtle",
+     "boolean_value": null,
+     "default_percentage_allocation": 33.0,
+     "key": "subtle"
+    }
+   ]
+  },
+  "name": "Checkout button copy",
+  "hypothesis": "Bolder checkout copy raises completed checkouts.",
+  "status": "running",
+  "metrics": [
+   {
+    "id": 1,
+    "metric": 1,
+    "metric_name": "checkout_completed",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase",
+    "created_at": "2026-11-18T13:17:22.990097Z"
+   }
+  ],
+  "experiment_rollout": {
+   "enabled": true,
+   "rollout_percentage": 100.0,
+   "feature_state_value": {
+    "type": "string",
+    "value": "control"
+   },
+   "multivariate_feature_state_values": [
+    {
+     "multivariate_feature_option": 4,
+     "percentage_allocation": 33.0
+    },
+    {
+     "multivariate_feature_option": 5,
+     "percentage_allocation": 33.0
+    }
+   ],
+   "audience": {
+    "match": "any",
+    "segments": []
+   }
+  },
+  "created_at": "2026-11-18T13:17:22.989033Z",
+  "updated_at": "2026-11-18T13:17:23.209308Z",
+  "started_at": "2026-11-18T13:17:23.208146Z",
+  "ended_at": null
+ },
+ "results": {
+  "as_of": "2026-11-18T13:18:15.547675Z",
+  "last_error_at": null,
+  "refresh_requested_at": "2026-11-18T13:18:15.281581Z",
+  "payload": {
+   "metrics": [
+    {
+     "variants": {
+      "bold": {
+       "n": 307,
+       "sum": 43.0,
+       "sum_squares": 43.0
+      },
+      "subtle": {
+       "n": 290,
+       "sum": 30.0,
+       "sum_squares": 30.0
+      },
+      "control": {
+       "n": 303,
+       "sum": 30.0,
+       "sum_squares": 30.0
+      }
+     },
+     "inference": {
+      "bold": {
+       "lift": 0.41465798045602603,
+       "ci_low": -0.20654760789191712,
+       "ci_high": 1.0358635688039692,
+       "chance_to_win": 0.9046118754340271
+      },
+      "subtle": {
+       "lift": 0.04482758620689649,
+       "ci_low": -0.4572900979874293,
+       "ci_high": 0.5469452704012223,
+       "chance_to_win": 0.5694522489912579
+      }
+     },
+     "metric_id": 1,
+     "conversions_timeseries": {
+      "points": [
+       {
+        "bucket": "2026-11-18T13:00:00+00:00",
+        "converted_identities": {
+         "bold": 43,
+         "subtle": 30,
+         "control": 30
+        }
+       }
+      ],
+      "granularity": "hour"
+     }
+    }
+   ],
+   "srm_p_value": 0.7667859175528299,
+   "exposures_timeseries": {
+    "points": [
+     {
+      "bucket": "2026-11-18T13:00:00+00:00",
+      "new_identities": {
+       "bold": 307,
+       "subtle": 290,
+       "control": 303
+      }
+     }
+    ],
+    "granularity": "hour"
+   }
+  },
+  "is_final": false
+ },
+ "exposures": {
+  "as_of": "2026-11-18T13:18:15.547675Z",
+  "payload": {
+   "timeseries": {
+    "points": [],
+    "granularity": "hour"
+   },
+   "excluded_identities": 0
+  },
+  "is_final": false
+ }
+}

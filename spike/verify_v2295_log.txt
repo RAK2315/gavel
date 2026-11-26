@@ -1,0 +1,147 @@
+23:28:19 POST /api/v1/environments/ -> 201  body={"name": "verify-1795456699", "project": 1}
+23:28:19 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/warehouse-connections/ -> 201  body={"warehouse_type": "postgres", "name": "flagsmith-db", "config": {"source": "flagsmith_database"}}
+23:28:19 fresh environment QAGyuPmBQLMnmWQtsc7Jb5 (id 14) in project 1
+23:28:19 POST /api/v1/projects/1/features/ -> 201  body={"name": "verify_x_56699", "type": "STANDARD", "initial_value": "control", "default_enabled": true}
+23:28:19 POST /api/v1/projects/1/features/55/mv-options/ -> 201  body={"type": "unicode", "string_value": "blue", "key": "blue", "default_percentage_allocation": 0, "feature": 55}
+23:28:20 POST /api/v1/projects/1/features/55/mv-options/ -> 201  body={"type": "unicode", "string_value": "green", "key": "green", "default_percentage_allocation": 0, "feature": 55}
+23:28:20 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=55 -> 200
+23:28:20 PUT /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/144/ -> 200  body={"id": 144, "feature": 55, "environment": 14, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 179, "multivariate_feature_option": 69, "percentage_allocation": 33}, {"id": 183, "multivariate_feature_option": 70, "percentage_allocation": 33}]}
+23:28:20 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=55 -> 200
+23:28:20 [x] defaults before the experiment exists: {69: 33.0, 70: 33.0}
+23:28:20 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiment-metrics/ -> 201  body={"name": "purchase_x_56699", "aggregation": "occurrence", "direction": "up", "definition": {"version": 1, "event": "purchase_x"}}
+23:28:20 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/ -> 201  body={"feature": 55, "name": "verify x", "hypothesis": "verify", "metrics": [{"metric": 53, "expected_direction": "increase"}], "experiment_rollout": {"enabled": true, "rollout_percentage": 100, "feature_state_value": {"type": "string", "value": "control"}, "multivariate_feature_state_values": [{"multivariate_feature_option": 69, "percentage_allocation": 33}, {"multivariate_feature_option": 70, "percentage_allocation": 33}]}}
+23:28:21 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=55 -> 200
+23:28:21 [x] FINDING 1: defaults after experiment create: {69: 0.0, 70: 0.0}
+23:28:21 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/53/start/ -> 200
+23:28:21 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=55 -> 200
+23:28:21 [x] defaults after start: {69: 0.0, 70: 0.0}
+23:28:21 POST /api/v1/projects/1/features/ -> 201  body={"name": "verify_y_56699", "type": "STANDARD", "initial_value": "control", "default_enabled": true}
+23:28:21 POST /api/v1/projects/1/features/56/mv-options/ -> 201  body={"type": "unicode", "string_value": "blue", "key": "blue", "default_percentage_allocation": 0, "feature": 56}
+23:28:21 POST /api/v1/projects/1/features/56/mv-options/ -> 201  body={"type": "unicode", "string_value": "green", "key": "green", "default_percentage_allocation": 0, "feature": 56}
+23:28:22 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=56 -> 200
+23:28:22 PUT /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/149/ -> 200  body={"id": 149, "feature": 56, "environment": 14, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 189, "multivariate_feature_option": 71, "percentage_allocation": 33}, {"id": 193, "multivariate_feature_option": 72, "percentage_allocation": 33}]}
+23:28:22 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=56 -> 200
+23:28:22 [y] defaults before the experiment exists: {71: 33.0, 72: 33.0}
+23:28:22 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiment-metrics/ -> 201  body={"name": "purchase_y_56699", "aggregation": "occurrence", "direction": "up", "definition": {"version": 1, "event": "purchase_y"}}
+23:28:22 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/ -> 201  body={"feature": 56, "name": "verify y", "hypothesis": "verify", "metrics": [{"metric": 54, "expected_direction": "increase"}], "experiment_rollout": {"enabled": true, "rollout_percentage": 100, "feature_state_value": {"type": "string", "value": "control"}, "multivariate_feature_state_values": [{"multivariate_feature_option": 71, "percentage_allocation": 33}, {"multivariate_feature_option": 72, "percentage_allocation": 33}]}}
+23:28:22 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=56 -> 200
+23:28:22 [y] FINDING 1: defaults after experiment create: {71: 0.0, 72: 0.0}
+23:28:23 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/start/ -> 200
+23:28:23 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=56 -> 200
+23:28:23 [y] defaults after start: {71: 0.0, 72: 0.0}
+23:28:23 POST /api/v1/projects/1/features/ -> 201  body={"name": "verify_z_56699", "type": "STANDARD", "initial_value": "control", "default_enabled": true}
+23:28:23 POST /api/v1/projects/1/features/57/mv-options/ -> 201  body={"type": "unicode", "string_value": "blue", "key": "blue", "default_percentage_allocation": 0, "feature": 57}
+23:28:23 POST /api/v1/projects/1/features/57/mv-options/ -> 201  body={"type": "unicode", "string_value": "green", "key": "green", "default_percentage_allocation": 0, "feature": 57}
+23:28:23 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=57 -> 200
+23:28:24 PUT /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/154/ -> 200  body={"id": 154, "feature": 57, "environment": 14, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 199, "multivariate_feature_option": 73, "percentage_allocation": 33}, {"id": 203, "multivariate_feature_option": 74, "percentage_allocation": 33}]}
+23:28:24 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=57 -> 200
+23:28:24 [z] defaults before the experiment exists: {73: 33.0, 74: 33.0}
+23:28:24 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiment-metrics/ -> 201  body={"name": "purchase_z_56699", "aggregation": "occurrence", "direction": "up", "definition": {"version": 1, "event": "purchase_z"}}
+23:28:24 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/ -> 201  body={"feature": 57, "name": "verify z", "hypothesis": "verify", "metrics": [{"metric": 55, "expected_direction": "increase"}], "experiment_rollout": {"enabled": true, "rollout_percentage": 100, "feature_state_value": {"type": "string", "value": "control"}, "multivariate_feature_state_values": [{"multivariate_feature_option": 73, "percentage_allocation": 33}, {"multivariate_feature_option": 74, "percentage_allocation": 33}]}}
+23:28:24 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=57 -> 200
+23:28:24 [z] FINDING 1: defaults after experiment create: {73: 0.0, 74: 0.0}
+23:28:24 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/start/ -> 200
+23:28:25 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=57 -> 200
+23:28:25 [z] defaults after start: {73: 0.0, 74: 0.0}
+23:28:25 POST /api/v1/projects/1/features/ -> 201  body={"name": "verify_w_56699", "type": "STANDARD", "initial_value": "control", "default_enabled": true}
+23:28:25 POST /api/v1/projects/1/features/58/mv-options/ -> 201  body={"type": "unicode", "string_value": "blue", "key": "blue", "default_percentage_allocation": 0, "feature": 58}
+23:28:25 POST /api/v1/projects/1/features/58/mv-options/ -> 201  body={"type": "unicode", "string_value": "green", "key": "green", "default_percentage_allocation": 0, "feature": 58}
+23:28:25 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=58 -> 200
+23:28:25 PUT /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/159/ -> 200  body={"id": 159, "feature": 58, "environment": 14, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 213, "multivariate_feature_option": 76, "percentage_allocation": 33}, {"id": 209, "multivariate_feature_option": 75, "percentage_allocation": 33}]}
+23:28:25 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=58 -> 200
+23:28:25 [w] defaults before the experiment exists: {76: 33.0, 75: 33.0}
+23:28:26 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiment-metrics/ -> 201  body={"name": "purchase_w_56699", "aggregation": "occurrence", "direction": "up", "definition": {"version": 1, "event": "purchase_w"}}
+23:28:26 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/ -> 201  body={"feature": 58, "name": "verify w", "hypothesis": "verify", "metrics": [{"metric": 56, "expected_direction": "increase"}], "experiment_rollout": {"enabled": true, "rollout_percentage": 50, "feature_state_value": {"type": "string", "value": "control"}, "multivariate_feature_state_values": [{"multivariate_feature_option": 75, "percentage_allocation": 33}, {"multivariate_feature_option": 76, "percentage_allocation": 33}]}}
+23:28:26 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=58 -> 200
+23:28:26 [w] FINDING 1: defaults after experiment create: {75: 0.0, 76: 0.0}
+23:28:26 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/56/start/ -> 200
+23:28:26 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=58 -> 200
+23:28:26 [w] defaults after start: {75: 0.0, 76: 0.0}
+23:28:50 [w] FINDING 5: served values for 300 identities, 50% rollout, defaults as Flagsmith left them: {'green': 54, 'control': 193, 'blue': 53}
+23:28:50 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=56 -> 200
+23:28:50 PUT /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/149/ -> 200  body={"id": 149, "feature": 56, "environment": 14, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 189, "multivariate_feature_option": 71, "percentage_allocation": 33}, {"id": 193, "multivariate_feature_option": 72, "percentage_allocation": 33}]}
+23:28:50 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=56 -> 200
+23:28:50 [y] defaults after PUT restore (workaround): {71: 33.0, 72: 33.0}
+23:28:50 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=57 -> 200
+23:28:51 PUT /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/154/ -> 200  body={"id": 154, "feature": 57, "environment": 14, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 199, "multivariate_feature_option": 73, "percentage_allocation": 33}, {"id": 203, "multivariate_feature_option": 74, "percentage_allocation": 33}]}
+23:28:51 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=57 -> 200
+23:28:51 [z] defaults after PUT restore (workaround): {73: 33.0, 74: 33.0}
+23:28:51 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=58 -> 200
+23:28:51 PUT /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/159/ -> 200  body={"id": 159, "feature": 58, "environment": 14, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 209, "multivariate_feature_option": 75, "percentage_allocation": 33}, {"id": 213, "multivariate_feature_option": 76, "percentage_allocation": 33}]}
+23:28:51 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=58 -> 200
+23:28:51 [w] defaults after PUT restore (workaround): {75: 33.0, 76: 33.0}
+23:29:13 [w] FINDING 5: served values for 300 new identities, 50% rollout, after the restore: {'green': 111, 'blue': 92, 'control': 97}
+23:29:36 [x] sent exposures {'control': 105, 'blue': 100, 'green': 95} conversions {'control': 13, 'blue': 22, 'green': 8}
+23:29:58 [y] sent exposures {'control': 112, 'green': 99, 'blue': 89} conversions {'control': 9, 'green': 7, 'blue': 23}
+23:30:20 [z] sent exposures {'control': 110, 'blue': 87, 'green': 103} conversions {'control': 8, 'blue': 33, 'green': 7}
+23:30:26 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/53/results/refresh/ -> 202
+    response=
+23:30:26 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/53/exposures/refresh/ -> 202
+23:30:26 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/results/refresh/ -> 202
+    response=
+23:30:27 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/exposures/refresh/ -> 202
+23:30:27 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/results/refresh/ -> 202
+    response=
+23:30:27 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/exposures/refresh/ -> 202
+23:30:27 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/53/results/ -> 200
+23:30:27 [x] results after first refresh: srm_p_value=None is_final=False as_of=2026-11-23T18:00:26.715191Z n={'blue': 100, 'green': 95, 'control': 105} chance_to_win={'blue': 0.9126, 'green': 0.1363}
+23:30:27 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/results/ -> 200
+23:30:27 [y] results after first refresh: srm_p_value=0.36963228808907195 is_final=False as_of=2026-11-23T18:00:27.141608Z n={'blue': 89, 'green': 99, 'control': 112} chance_to_win={'blue': 0.9693, 'green': 0.3897}
+23:30:27 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/results/ -> 200
+23:30:27 [z] results after first refresh: srm_p_value=0.325690967950629 is_final=False as_of=2026-11-23T18:00:27.345753Z n={'blue': 87, 'green': 103, 'control': 110} chance_to_win={'blue': 0.9858, 'green': 0.4444}
+23:30:27 FINDING 1: compare [x] (defaults zeroed) with [y] and [z] (defaults restored) above
+23:30:27 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/complete/ -> 400
+    response={"rollout_decision":["This field is required."]}
+23:30:27 [y] FINDING 2: complete/ without rollout_decision is refused (body above)
+23:30:27 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/ -> 200
+23:30:27 [y] experiment before complete: {"id": 54, "feature": {"id": 56, "name": "verify_y_56699", "type": "MULTIVARIATE", "initial_value": "control", "multivariate_options": [{"id": 71, "uuid": "e6da3f33-a86f-44d7-8707-6166426d0189", "type": "unicode", "integer_value": null, "string_value": "blue", "boolean_value": null, "default_percentage_allocation": 33.0, "key": "blue"}, {"id": 72, "uuid": "f50f7f28-1518-47bf-b445-e510916e6a3e", "type": "unicode", "integer_value": null, "string_value": "green", "boolean_value": null, "default_percentage_allocation": 33.0, "key": "green"}]}, "name": "verify y", "hypothesis": "verify", "status": "running", "metrics": [{"id": 54, "metric": 54, "metric_name": "purchase_y_56699", "aggregation": "occurrence", "direction": "up", "expected_direction": "increase", "created_at": "2026-11-23T17:58:23.085946Z"}], "experiment_rollout": {"enabled": true, "rollout_percentage": 100.0, "feature_state_valu
+23:30:28 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/complete/ -> 200  body={"rollout_decision": "variant", "rollout_variant": 71}
+    response={"id":54,"feature":{"id":56,"name":"verify_y_56699","type":"MULTIVARIATE","initial_value":"control","multivariate_options":[{"id":71,"uuid":"e6da3f33-a86f-44d7-8707-6166426d0189","type":"unicode","integer_value":null,"string_value":"blue","boolean_value":null,"default_percentage_allocation":100.0,"key":"blue"},{"id":72,"uuid":"f50f7f28-1518-47bf-b445-e510916e6a3e","type":"unicode","integer_value":null,"string_value":"green","boolean_value":null,"default_percentage_allocation":0.0,"key":"green"}]},"name":"verify y","hypothesis":"verify","status":"completed","metrics":[{"id":54,"metric":54,"metr
+23:30:28 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/ -> 200
+23:30:28 [y] experiment after complete: {"id": 54, "feature": {"id": 56, "name": "verify_y_56699", "type": "MULTIVARIATE", "initial_value": "control", "multivariate_options": [{"id": 71, "uuid": "e6da3f33-a86f-44d7-8707-6166426d0189", "type": "unicode", "integer_value": null, "string_value": "blue", "boolean_value": null, "default_percentage_allocation": 100.0, "key": "blue"}, {"id": 72, "uuid": "f50f7f28-1518-47bf-b445-e510916e6a3e", "type": "unicode", "integer_value": null, "string_value": "green", "boolean_value": null, "default_percentage_allocation": 0.0, "key": "green"}]}, "name": "verify y", "hypothesis": "verify", "status": "completed", "metrics": [{"id": 54, "metric": 54, "metric_name": "purchase_y_56699", "aggregation": "occurrence", "direction": "up", "expected_direction": "increase", "created_at": "2026-11-23T17:58:23.085946Z"}], "experiment_rollout": null, "created_at": "2026-11-23T17:58:23.085257Z", "updated_at":
+23:30:28 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=56 -> 200
+23:30:28 [y] FINDING 2: defaults after complete with variant: {71: 100.0, 72: 0.0}
+23:30:44 [y] FINDING 2: served values for 200 new identities after complete: {'blue': 200}
+23:30:44 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/complete/ -> 400
+    response={"rollout_decision":["This field is required."]}
+23:30:44 [z] FINDING 2: complete/ without rollout_decision is refused (body above)
+23:30:44 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/ -> 200
+23:30:44 [z] experiment before complete: {"id": 55, "feature": {"id": 57, "name": "verify_z_56699", "type": "MULTIVARIATE", "initial_value": "control", "multivariate_options": [{"id": 73, "uuid": "ff45e999-a2d9-425c-830e-0fec45719889", "type": "unicode", "integer_value": null, "string_value": "blue", "boolean_value": null, "default_percentage_allocation": 33.0, "key": "blue"}, {"id": 74, "uuid": "17810772-a723-4c96-a072-2bc1680f9bf1", "type": "unicode", "integer_value": null, "string_value": "green", "boolean_value": null, "default_percentage_allocation": 33.0, "key": "green"}]}, "name": "verify z", "hypothesis": "verify", "status": "running", "metrics": [{"id": 55, "metric": 55, "metric_name": "purchase_z_56699", "aggregation": "occurrence", "direction": "up", "expected_direction": "increase", "created_at": "2026-11-23T17:58:24.849882Z"}], "experiment_rollout": {"enabled": true, "rollout_percentage": 100.0, "feature_state_valu
+23:30:45 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/complete/ -> 200  body={"rollout_decision": "control"}
+    response={"id":55,"feature":{"id":57,"name":"verify_z_56699","type":"MULTIVARIATE","initial_value":"control","multivariate_options":[{"id":73,"uuid":"ff45e999-a2d9-425c-830e-0fec45719889","type":"unicode","integer_value":null,"string_value":"blue","boolean_value":null,"default_percentage_allocation":0.0,"key":"blue"},{"id":74,"uuid":"17810772-a723-4c96-a072-2bc1680f9bf1","type":"unicode","integer_value":null,"string_value":"green","boolean_value":null,"default_percentage_allocation":0.0,"key":"green"}]},"name":"verify z","hypothesis":"verify","status":"completed","metrics":[{"id":55,"metric":55,"metric
+23:30:45 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/ -> 200
+23:30:45 [z] experiment after complete: {"id": 55, "feature": {"id": 57, "name": "verify_z_56699", "type": "MULTIVARIATE", "initial_value": "control", "multivariate_options": [{"id": 73, "uuid": "ff45e999-a2d9-425c-830e-0fec45719889", "type": "unicode", "integer_value": null, "string_value": "blue", "boolean_value": null, "default_percentage_allocation": 0.0, "key": "blue"}, {"id": 74, "uuid": "17810772-a723-4c96-a072-2bc1680f9bf1", "type": "unicode", "integer_value": null, "string_value": "green", "boolean_value": null, "default_percentage_allocation": 0.0, "key": "green"}]}, "name": "verify z", "hypothesis": "verify", "status": "completed", "metrics": [{"id": 55, "metric": 55, "metric_name": "purchase_z_56699", "aggregation": "occurrence", "direction": "up", "expected_direction": "increase", "created_at": "2026-11-23T17:58:24.849882Z"}], "experiment_rollout": null, "created_at": "2026-11-23T17:58:24.849041Z", "updated_at": "
+23:30:45 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=57 -> 200
+23:30:45 [z] FINDING 2: defaults after complete with control: {73: 0.0, 74: 0.0}
+23:31:00 [z] FINDING 2: served values for 200 new identities after complete: {'control': 200}
+23:31:00 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/results/ -> 200
+23:31:00 [y] FINDING 4: results right after complete: srm_p_value=0.36963228808907195 is_final=False as_of=2026-11-23T18:00:27.141608Z n={'blue': 89, 'green': 99, 'control': 112} chance_to_win={'blue': 0.9693, 'green': 0.3897}
+23:31:00 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/results/ -> 200
+23:31:00 [z] FINDING 4: results right after complete: srm_p_value=0.325690967950629 is_final=False as_of=2026-11-23T18:00:27.345753Z n={'blue': 87, 'green': 103, 'control': 110} chance_to_win={'blue': 0.9858, 'green': 0.4444}
+23:32:00 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/results/ -> 200
+23:32:00 [y] FINDING 4: results 60 s after complete, no refresh requested: srm_p_value=0.36963228808907195 is_final=False as_of=2026-11-23T18:00:27.141608Z n={'blue': 89, 'green': 99, 'control': 112} chance_to_win={'blue': 0.9693, 'green': 0.3897}
+23:32:00 [y] same as_of as before complete: True
+23:32:00 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/results/refresh/ -> 429
+    response={"detail":"A refresh was requested recently. Try again later. Expected available in 207 seconds."}
+23:32:00 [y] refresh straight after complete (inside the 5-minute window): status above
+23:32:00 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/results/ -> 200
+23:32:00 [z] FINDING 4: results 60 s after complete, no refresh requested: srm_p_value=0.325690967950629 is_final=False as_of=2026-11-23T18:00:27.345753Z n={'blue': 87, 'green': 103, 'control': 110} chance_to_win={'blue': 0.9858, 'green': 0.4444}
+23:32:00 [z] same as_of as before complete: True
+23:32:00 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/results/refresh/ -> 429
+    response={"detail":"A refresh was requested recently. Try again later. Expected available in 207 seconds."}
+23:32:00 [z] refresh straight after complete (inside the 5-minute window): status above
+23:32:00 waiting 211 s for the next allowed refresh
+23:35:32 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/results/refresh/ -> 202
+    response=
+23:35:32 POST /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/results/refresh/ -> 202
+    response=
+23:35:32 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/results/ -> 200
+23:35:34 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/54/results/ -> 200
+23:35:34 [y] FINDING 3: results after the first allowed refresh following complete: srm_p_value=None is_final=True as_of=2026-11-23T18:00:28.021018Z n={'blue': 89, 'green': 99, 'control': 112} chance_to_win={'blue': 0.9693, 'green': 0.3897}
+23:35:34 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=56 -> 200
+23:35:34 [y] defaults now: {71: 100.0, 72: 0.0}
+23:35:35 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/experiments/55/results/ -> 200
+23:35:35 [z] FINDING 3: results after the first allowed refresh following complete: srm_p_value=None is_final=True as_of=2026-11-23T18:00:45.304302Z n={'blue': 87, 'green': 103, 'control': 110} chance_to_win={'blue': 0.9858, 'green': 0.4444}
+23:35:35 GET /api/v1/environments/QAGyuPmBQLMnmWQtsc7Jb5/featurestates/?feature=57 -> 200
+23:35:35 [z] defaults now: {73: 0.0, 74: 0.0}
+23:35:35 done

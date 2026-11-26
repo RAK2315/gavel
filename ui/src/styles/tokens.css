@@ -1,0 +1,56 @@
+/* GAVEL tokens. Source of truth: plan/06-design-system.md. Verdict colors are the only saturated UI color. */
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0d10;
+  --panel: #12151a;
+  --raised: #181c22;
+  --hairline: #232830;
+  --hairline-strong: #2e343e;
+  --text: #d7dce3;
+  --muted: #9aa3b0;
+  --faint: #7b8492;
+
+  --winning: #3fb950;
+  --losing: #f85149;
+  --inconclusive: #8a93a0;
+  --insufficient: #58a6ff;
+  --invalid: #d29922;
+  --sim: #c678dd;
+
+  /* Chart series (validated with the dataviz validator on --panel, dark): treatment slots in fixed order. */
+  --arm-control: #6b7380;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #9085e9;
+
+  /* Atkinson Hyperlegible: drawn so 0/O, 1/l/I and rn/m never blur together, which matters when reading numbers at 2am. */
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --fs-11: 0.6875rem;
+  --fs-12: 0.75rem;
+  --fs-13: 0.8125rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+
+  --radius-panel: 4px;
+  --radius-chip: 2px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-state: 160ms;
+  --t-card: 220ms;
+  --t-split: 600ms;
+
+  --z-drawer: 10;
+  --z-card: 20;
+  --z-toast: 30;
+}

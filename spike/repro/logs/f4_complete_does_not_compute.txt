@@ -1,0 +1,46 @@
+23:37:52 Flagsmith at http://127.0.0.1:8000
+23:37:52 POST /api/v1/environments/ -> 201  body={"name": "repro-f4_complete_does_not_compute-1795457272", "project": 1}
+23:37:53 POST /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/warehouse-connections/ -> 201  body={"warehouse_type": "postgres", "name": "flagsmith-db", "config": {"source": "flagsmith_database"}}
+23:37:53 fresh environment EhcoDcWVRVEKg4z6Ld6nPv
+23:37:53 POST /api/v1/projects/1/features/ -> 201  body={"name": "repro_lifecycle_57272", "type": "STANDARD", "initial_value": "control", "default_enabled": true}
+23:37:53 POST /api/v1/projects/1/features/61/mv-options/ -> 201  body={"type": "unicode", "string_value": "blue", "key": "blue", "default_percentage_allocation": 0, "feature": 61}
+23:37:53 POST /api/v1/projects/1/features/61/mv-options/ -> 201  body={"type": "unicode", "string_value": "green", "key": "green", "default_percentage_allocation": 0, "feature": 61}
+23:37:54 GET /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/featurestates/?feature=61 -> 200
+23:37:54 PUT /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/featurestates/231/ -> 200  body={"id": 231, "feature": 61, "environment": 18, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 306, "multivariate_feature_option": 79, "percentage_allocation": 33}, {"id": 350, "multivariate_feature_option": 84, "percentage_allocation": 33}]}
+23:37:54 GET /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/featurestates/?feature=61 -> 200
+23:37:54 [lifecycle] default weights before the experiment exists: {79: 33.0, 84: 33.0}
+23:37:54 POST /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiment-metrics/ -> 201  body={"name": "purchase_lifecycle_57272", "aggregation": "occurrence", "direction": "up", "definition": {"version": 1, "event": "purchase_lifecycle"}}
+23:37:55 POST /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/ -> 201  body={"feature": 61, "name": "repro lifecycle", "hypothesis": "repro", "metrics": [{"metric": 58, "expected_direction": "increase"}], "experiment_rollout": {"enabled": true, "rollout_percentage": 100, "feature_state_value": {"type": "string", "value": "control"}, "multivariate_feature_state_values": [{"multivariate_feature_option": 79, "percentage_allocation": 33}, {"multivariate_feature_option": 84, "percentage_allocation": 33}]}}
+23:37:55 GET /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/featurestates/?feature=61 -> 200
+23:37:55 [lifecycle] default weights after experiment create: {79: 0.0, 84: 0.0}
+23:37:55 POST /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/start/ -> 200
+23:37:55 GET /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/featurestates/?feature=61 -> 200
+23:37:55 [lifecycle] default weights after start: {79: 0.0, 84: 0.0}
+23:37:56 GET /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/featurestates/?feature=61 -> 200
+23:37:56 PUT /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/featurestates/231/ -> 200  body={"id": 231, "feature": 61, "environment": 18, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 306, "multivariate_feature_option": 79, "percentage_allocation": 33}, {"id": 350, "multivariate_feature_option": 84, "percentage_allocation": 33}]}
+23:38:20 [lifecycle] sent exposures {'green': 99, 'blue': 102, 'control': 99} conversions {'green': 15, 'blue': 26, 'control': 8}
+23:38:26 POST /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/results/refresh/ -> 202
+    response=
+23:38:26 POST /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/exposures/refresh/ -> 202
+23:38:27 GET /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/results/ -> 200
+23:38:27 [lifecycle] before complete: srm_p_value=0.914322255519978 is_final=False as_of=2026-11-23T18:08:26.908996Z n={'blue': 102, 'green': 99, 'control': 99} chance_to_win={'blue': 0.9636, 'green': 0.8689}
+23:38:27 POST /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/complete/ -> 200  body={"rollout_decision": "variant", "rollout_variant": 79}
+23:38:28 GET /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/ -> 200
+23:38:28 [lifecycle] completed, ended_at=2026-11-23T18:08:27.589664Z
+23:38:33 GET /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/results/ -> 200
+23:38:33 [lifecycle] RESULT 5 s after complete, no refresh requested: srm_p_value=0.914322255519978 is_final=False as_of=2026-11-23T18:08:26.908996Z n={'blue': 102, 'green': 99, 'control': 99} chance_to_win={'blue': 0.9636, 'green': 0.8689}; as_of unchanged: True
+23:39:28 GET /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/results/ -> 200
+23:39:28 [lifecycle] RESULT 60 s after complete, no refresh requested: srm_p_value=0.914322255519978 is_final=False as_of=2026-11-23T18:08:26.908996Z n={'blue': 102, 'green': 99, 'control': 99} chance_to_win={'blue': 0.9636, 'green': 0.8689}; as_of unchanged: True
+23:39:28 POST /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/results/refresh/ -> 429
+    response={"detail":"A refresh was requested recently. Try again later. Expected available in 239 seconds."}
+23:39:28 [lifecycle] RESULT a refresh right after complete is throttled (response above)
+23:43:31 POST /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/results/refresh/ -> 202
+    response=
+23:43:31 POST /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/exposures/refresh/ -> 202
+23:43:31 GET /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/results/ -> 200
+23:43:31 [lifecycle] RESULT after the next allowed refresh: srm_p_value=None is_final=True as_of=2026-11-23T18:08:27.589664Z n={'blue': 102, 'green': 99, 'control': 99} chance_to_win={'blue': 0.9636, 'green': 0.8689}
+23:43:31 POST /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/experiments/58/results/refresh/ -> 400
+    response={"detail":"Results are final for this completed experiment."}
+23:43:31 [lifecycle] refresh once final (response above)
+23:43:31 DELETE /api/v1/environments/EhcoDcWVRVEKg4z6Ld6nPv/ -> 204
+23:43:31 done; environment deleted

@@ -1,0 +1,26 @@
+23:37:52 Flagsmith at http://127.0.0.1:8000
+23:37:53 POST /api/v1/environments/ -> 201  body={"name": "repro-f5_weight_restore_outside_cohort-1795457272", "project": 1}
+23:37:53 POST /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/warehouse-connections/ -> 201  body={"warehouse_type": "postgres", "name": "flagsmith-db", "config": {"source": "flagsmith_database"}}
+23:37:53 fresh environment 4yxv5kXJFATk6KTcTkWneT
+23:37:53 POST /api/v1/projects/1/features/ -> 201  body={"name": "repro_half_57273", "type": "STANDARD", "initial_value": "control", "default_enabled": true}
+23:37:53 POST /api/v1/projects/1/features/63/mv-options/ -> 201  body={"type": "unicode", "string_value": "blue", "key": "blue", "default_percentage_allocation": 0, "feature": 63}
+23:37:54 POST /api/v1/projects/1/features/63/mv-options/ -> 201  body={"type": "unicode", "string_value": "green", "key": "green", "default_percentage_allocation": 0, "feature": 63}
+23:37:54 GET /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/featurestates/?feature=63 -> 200
+23:37:54 PUT /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/featurestates/245/ -> 200  body={"id": 245, "feature": 63, "environment": 19, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 326, "multivariate_feature_option": 81, "percentage_allocation": 33}, {"id": 370, "multivariate_feature_option": 86, "percentage_allocation": 33}]}
+23:37:54 GET /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/featurestates/?feature=63 -> 200
+23:37:54 [half] default weights before the experiment exists: {81: 33.0, 86: 33.0}
+23:37:54 POST /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/experiment-metrics/ -> 201  body={"name": "purchase_half_57273", "aggregation": "occurrence", "direction": "up", "definition": {"version": 1, "event": "purchase_half"}}
+23:37:55 POST /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/experiments/ -> 201  body={"feature": 63, "name": "repro half", "hypothesis": "repro", "metrics": [{"metric": 61, "expected_direction": "increase"}], "experiment_rollout": {"enabled": true, "rollout_percentage": 50, "feature_state_value": {"type": "string", "value": "control"}, "multivariate_feature_state_values": [{"multivariate_feature_option": 81, "percentage_allocation": 33}, {"multivariate_feature_option": 86, "percentage_allocation": 33}]}}
+23:37:55 GET /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/featurestates/?feature=63 -> 200
+23:37:55 [half] default weights after experiment create: {81: 0.0, 86: 0.0}
+23:37:55 POST /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/experiments/61/start/ -> 200
+23:37:55 GET /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/featurestates/?feature=63 -> 200
+23:37:55 [half] default weights after start: {81: 0.0, 86: 0.0}
+23:38:20 [half] RESULT 50% rollout, weights as Flagsmith left them, 300 identities: {'control': 201, 'blue': 59, 'green': 40}
+23:38:20 GET /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/featurestates/?feature=63 -> 200
+23:38:20 PUT /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/featurestates/245/ -> 200  body={"id": 245, "feature": 63, "environment": 19, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 326, "multivariate_feature_option": 81, "percentage_allocation": 33}, {"id": 370, "multivariate_feature_option": 86, "percentage_allocation": 33}]}
+23:38:20 GET /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/featurestates/?feature=63 -> 200
+23:38:20 [half] default weights after PUT: {81: 33.0, 86: 33.0}
+23:38:42 [half] RESULT 50% rollout, weights restored, 300 new identities: {'blue': 100, 'control': 110, 'green': 90}
+23:38:43 DELETE /api/v1/environments/4yxv5kXJFATk6KTcTkWneT/ -> 204
+23:38:43 done; environment deleted

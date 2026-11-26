@@ -1,0 +1,18 @@
+.env
+data/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+ui/dist/
+# spike/ is part of the repo (reproduction scripts and their logs); only local tooling and credentials are not.
+spike/.venv/
+spike/cli/
+spike/src/
+spike/state.json
+# Internal research notes (competitor sweep, self-critique): kept local.
+docs/research/
+reports/
+research_notes/

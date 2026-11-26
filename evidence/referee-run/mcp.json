@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "gavel": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        "D:/Projects/30. toggle wars",
+        "python",
+        "-m",
+        "gavel.referee"
+      ]
+    }
+  }
+}

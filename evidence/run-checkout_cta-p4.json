@@ -1,0 +1,160 @@
+{
+  "proposal": {
+    "id": 4,
+    "env_key": "duAqziBGXjjitNev596QNA",
+    "experiment_id": 84,
+    "verdict": "winning",
+    "recommendation": "ship",
+    "winner_key": "bold",
+    "planned_calls": [
+      {
+        "step": "complete",
+        "kind": "flagsmith",
+        "method": "POST",
+        "path": "/api/v1/environments/duAqziBGXjjitNev596QNA/experiments/84/complete/",
+        "body": {
+          "rollout_decision": "variant",
+          "rollout_variant": 115
+        }
+      },
+      {
+        "step": "pr",
+        "kind": "git",
+        "method": "GIT",
+        "path": "demo-app",
+        "body": {
+          "flag": "checkout_cta",
+          "keep": "bold",
+          "delete": [
+            "control",
+            "subtle"
+          ]
+        }
+      }
+    ],
+    "status": "executed",
+    "created_at": "2026-11-26T14:53:07.241214Z"
+  },
+  "decision_log": [
+    {
+      "seq": 23,
+      "at": "2026-11-26T14:53:07.243228Z",
+      "env_key": "duAqziBGXjjitNev596QNA",
+      "experiment_id": 84,
+      "actor": "gavel",
+      "kind": "proposal_raised",
+      "proposal_id": 4,
+      "payload": {
+        "verdict": "winning",
+        "recommendation": "ship",
+        "winner_key": "bold",
+        "rule": "ship",
+        "reason": null,
+        "observation_id": 115,
+        "as_of": "2026-11-26T14:52:59.834942Z",
+        "source": "flagsmith:get_experiment_results"
+      }
+    },
+    {
+      "seq": 24,
+      "at": "2026-11-26T14:53:16.423920Z",
+      "env_key": "duAqziBGXjjitNev596QNA",
+      "experiment_id": 84,
+      "actor": "Demo approver",
+      "kind": "approved",
+      "proposal_id": 4,
+      "payload": {
+        "recommendation": "ship",
+        "winner_key": "bold"
+      }
+    },
+    {
+      "seq": 25,
+      "at": "2026-11-26T14:53:16.479758Z",
+      "env_key": "duAqziBGXjjitNev596QNA",
+      "experiment_id": 84,
+      "actor": "gavel",
+      "kind": "intent",
+      "proposal_id": 4,
+      "payload": {
+        "step": "complete",
+        "method": "POST",
+        "path": "/api/v1/environments/duAqziBGXjjitNev596QNA/experiments/84/complete/",
+        "body": {
+          "rollout_decision": "variant",
+          "rollout_variant": 115
+        }
+      }
+    },
+    {
+      "seq": 26,
+      "at": "2026-11-26T14:53:16.802514Z",
+      "env_key": "duAqziBGXjjitNev596QNA",
+      "experiment_id": 84,
+      "actor": "gavel",
+      "kind": "applied",
+      "proposal_id": 4,
+      "payload": {
+        "step": "complete",
+        "status": 200
+      }
+    },
+    {
+      "seq": 27,
+      "at": "2026-11-26T14:53:17.044686Z",
+      "env_key": "duAqziBGXjjitNev596QNA",
+      "experiment_id": 84,
+      "actor": "gavel",
+      "kind": "verified",
+      "proposal_id": 4,
+      "payload": {
+        "step": "complete",
+        "ok": true,
+        "source": "flagsmith:get_experiment"
+      }
+    },
+    {
+      "seq": 28,
+      "at": "2026-11-26T14:53:17.102873Z",
+      "env_key": "duAqziBGXjjitNev596QNA",
+      "experiment_id": 84,
+      "actor": "gavel",
+      "kind": "intent",
+      "proposal_id": 4,
+      "payload": {
+        "step": "pr",
+        "method": "GIT",
+        "path": "demo-app",
+        "body": {
+          "flag": "checkout_cta",
+          "keep": "bold",
+          "delete": [
+            "control",
+            "subtle"
+          ]
+        }
+      }
+    },
+    {
+      "seq": 29,
+      "at": "2026-11-26T14:53:24.338327Z",
+      "env_key": "duAqziBGXjjitNev596QNA",
+      "experiment_id": 84,
+      "actor": "gavel",
+      "kind": "applied",
+      "proposal_id": 4,
+      "payload": {
+        "step": "pr",
+        "branch": "gavel/checkout_cta-keep-bold-p4",
+        "commit": "205a17d",
+        "stat": "1 file changed, 2 insertions(+), 26 deletions(-)",
+        "title": "Remove losing checkout_cta variants (control, subtle), keep bold",
+        "pushed": true,
+        "url": "https://github.com/RAK2315/gavel-demo-storefront/pull/2",
+        "diff": "diff --git a/src/checkout_cta.js b/src/checkout_cta.js\nindex 0dbaaa4..3b6a1c2 100644\n--- a/src/checkout_cta.js\n+++ b/src/checkout_cta.js\n@@ -1,32 +1,8 @@\n-// Checkout button. Experiment flag: checkout_cta (control, bold, subtle).\n-import { flagValue } from \"./flags.js\";\n-\n-// gavel:flag checkout_cta start\n-const variant = flagValue(\"checkout_cta\");\n-// gavel:flag checkout_cta end\n-\n-// gavel:variant checkout_cta control start\n-function controlButton() {\n-  return `<button class=\"cta\">Checkout</button>`;\n-}\n-// gavel:variant checkout_cta control end\n-\n-// gavel:variant checkout_cta bold start\n+// Checkout button. Shipped bold; experiment flag checkout_cta removed by GAVEL.\n function boldButton() {\n   return `<button class=\"cta cta-bold\">Complete my order</button>`;\n }\n-// gavel:variant checkout_cta bold end\n-\n-// gavel:variant checkout_cta subtle start\n-function subtleButton() {\n-  return `<button class=\"cta cta-subtle\">Continue to payment</button>`;\n-}\n-// gavel:variant checkout_cta subtle end\n \n export function checkoutButton() {\n-  // gavel:switch checkout_cta start\n-  if (variant === \"bold\") return boldButton();\n-  if (variant === \"subtle\") return subtleButton();\n-  return controlButton();\n-  // gavel:switch checkout_cta end\n+  return boldButton();\n }",
+        "already_existed": false,
+        "patch": null
+      }
+    }
+  ]
+}

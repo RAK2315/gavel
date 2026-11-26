@@ -1,0 +1,67 @@
+23:37:52 Flagsmith at http://127.0.0.1:8000
+23:37:52 POST /api/v1/environments/ -> 201  body={"name": "repro-f3_final_srm_null_after_complete-1795457272", "project": 1}
+23:37:53 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/warehouse-connections/ -> 201  body={"warehouse_type": "postgres", "name": "flagsmith-db", "config": {"source": "flagsmith_database"}}
+23:37:53 fresh environment fCamHmd7dHp5GtWbxp7A9S
+23:37:53 POST /api/v1/projects/1/features/ -> 201  body={"name": "repro_variant_decision_57272", "type": "STANDARD", "initial_value": "control", "default_enabled": true}
+23:37:53 POST /api/v1/projects/1/features/62/mv-options/ -> 201  body={"type": "unicode", "string_value": "blue", "key": "blue", "default_percentage_allocation": 0, "feature": 62}
+23:37:54 POST /api/v1/projects/1/features/62/mv-options/ -> 201  body={"type": "unicode", "string_value": "green", "key": "green", "default_percentage_allocation": 0, "feature": 62}
+23:37:54 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=62 -> 200
+23:37:54 PUT /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/234/ -> 200  body={"id": 234, "feature": 62, "environment": 17, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 314, "multivariate_feature_option": 80, "percentage_allocation": 33}, {"id": 359, "multivariate_feature_option": 85, "percentage_allocation": 33}]}
+23:37:54 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=62 -> 200
+23:37:54 [variant_decision] default weights before the experiment exists: {80: 33.0, 85: 33.0}
+23:37:54 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiment-metrics/ -> 201  body={"name": "purchase_variant_decision_57272", "aggregation": "occurrence", "direction": "up", "definition": {"version": 1, "event": "purchase_variant_decision"}}
+23:37:55 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/ -> 201  body={"feature": 62, "name": "repro variant_decision", "hypothesis": "repro", "metrics": [{"metric": 60, "expected_direction": "increase"}], "experiment_rollout": {"enabled": true, "rollout_percentage": 100, "feature_state_value": {"type": "string", "value": "control"}, "multivariate_feature_state_values": [{"multivariate_feature_option": 80, "percentage_allocation": 33}, {"multivariate_feature_option": 85, "percentage_allocation": 33}]}}
+23:37:55 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=62 -> 200
+23:37:55 [variant_decision] default weights after experiment create: {80: 0.0, 85: 0.0}
+23:37:55 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/60/start/ -> 200
+23:37:55 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=62 -> 200
+23:37:55 [variant_decision] default weights after start: {80: 0.0, 85: 0.0}
+23:37:56 POST /api/v1/projects/1/features/ -> 201  body={"name": "repro_control_decision_57272", "type": "STANDARD", "initial_value": "control", "default_enabled": true}
+23:37:56 POST /api/v1/projects/1/features/65/mv-options/ -> 201  body={"type": "unicode", "string_value": "blue", "key": "blue", "default_percentage_allocation": 0, "feature": 65}
+23:37:57 POST /api/v1/projects/1/features/65/mv-options/ -> 201  body={"type": "unicode", "string_value": "green", "key": "green", "default_percentage_allocation": 0, "feature": 65}
+23:37:57 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=65 -> 200
+23:37:57 PUT /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/266/ -> 200  body={"id": 266, "feature": 65, "environment": 17, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 396, "multivariate_feature_option": 88, "percentage_allocation": 33}, {"id": 414, "multivariate_feature_option": 90, "percentage_allocation": 33}]}
+23:37:58 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=65 -> 200
+23:37:58 [control_decision] default weights before the experiment exists: {88: 33.0, 90: 33.0}
+23:37:58 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiment-metrics/ -> 201  body={"name": "purchase_control_decision_57272", "aggregation": "occurrence", "direction": "up", "definition": {"version": 1, "event": "purchase_control_decision"}}
+23:37:58 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/ -> 201  body={"feature": 65, "name": "repro control_decision", "hypothesis": "repro", "metrics": [{"metric": 63, "expected_direction": "increase"}], "experiment_rollout": {"enabled": true, "rollout_percentage": 100, "feature_state_value": {"type": "string", "value": "control"}, "multivariate_feature_state_values": [{"multivariate_feature_option": 88, "percentage_allocation": 33}, {"multivariate_feature_option": 90, "percentage_allocation": 33}]}}
+23:37:59 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=65 -> 200
+23:37:59 [control_decision] default weights after experiment create: {88: 0.0, 90: 0.0}
+23:37:59 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/63/start/ -> 200
+23:37:59 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=65 -> 200
+23:37:59 [control_decision] default weights after start: {88: 0.0, 90: 0.0}
+23:38:00 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=62 -> 200
+23:38:00 PUT /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/234/ -> 200  body={"id": 234, "feature": 62, "environment": 17, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 314, "multivariate_feature_option": 80, "percentage_allocation": 33}, {"id": 359, "multivariate_feature_option": 85, "percentage_allocation": 33}]}
+23:38:21 [variant_decision] sent exposures {'green': 98, 'control': 105, 'blue': 97} conversions {'green': 15, 'control': 9, 'blue': 14}
+23:38:21 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=65 -> 200
+23:38:21 PUT /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/266/ -> 200  body={"id": 266, "feature": 65, "environment": 17, "enabled": true, "feature_state_value": "control", "multivariate_feature_state_values": [{"id": 396, "multivariate_feature_option": 88, "percentage_allocation": 33}, {"id": 414, "multivariate_feature_option": 90, "percentage_allocation": 33}]}
+23:38:42 [control_decision] sent exposures {'green': 95, 'blue': 98, 'control': 107} conversions {'green': 11, 'blue': 34, 'control': 7}
+23:38:48 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/60/results/refresh/ -> 202
+    response=
+23:38:48 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/60/exposures/refresh/ -> 202
+23:38:48 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/63/results/refresh/ -> 202
+    response=
+23:38:48 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/63/exposures/refresh/ -> 202
+23:38:49 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/60/results/ -> 200
+23:38:49 [variant_decision] RESULT while running: srm_p_value=0.9329812523216343 is_final=False as_of=2026-11-23T18:08:49.193140Z n={'blue': 97, 'green': 98, 'control': 105} chance_to_win={'blue': 0.8418, 'green': 0.8646}
+23:38:49 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/63/results/ -> 200
+23:38:49 [control_decision] RESULT while running: srm_p_value=0.811876044145676 is_final=False as_of=2026-11-23T18:08:49.310520Z n={'blue': 98, 'green': 95, 'control': 107} chance_to_win={'blue': 0.9806, 'green': 0.8254}
+23:38:49 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/60/complete/ -> 200  body={"rollout_decision": "variant", "rollout_variant": 80}
+23:38:49 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/63/complete/ -> 200  body={"rollout_decision": "control"}
+23:38:49 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=62 -> 200
+23:38:49 [variant_decision] default weights after complete: {80: 100.0, 85: 0.0}
+23:38:50 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/featurestates/?feature=65 -> 200
+23:38:50 [control_decision] default weights after complete: {88: 0.0, 90: 0.0}
+23:38:50 waiting 303 s for the next allowed refresh
+23:43:53 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/60/results/refresh/ -> 202
+    response=
+23:43:53 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/60/exposures/refresh/ -> 202
+23:43:53 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/63/results/refresh/ -> 202
+    response=
+23:43:53 POST /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/63/exposures/refresh/ -> 202
+23:43:53 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/60/results/ -> 200
+23:43:53 [variant_decision] RESULT final: srm_p_value=None is_final=True as_of=2026-11-23T18:08:49.832939Z n={'blue': 97, 'green': 98, 'control': 105} chance_to_win={'blue': 0.8418, 'green': 0.8646}
+23:43:53 GET /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/experiments/63/results/ -> 200
+23:43:53 [control_decision] RESULT final: srm_p_value=None is_final=True as_of=2026-11-23T18:08:50.069671Z n={'blue': 98, 'green': 95, 'control': 107} chance_to_win={'blue': 0.9806, 'green': 0.8254}
+23:43:54 DELETE /api/v1/environments/fCamHmd7dHp5GtWbxp7A9S/ -> 204
+23:43:54 done; environment deleted
