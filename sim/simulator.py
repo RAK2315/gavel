@@ -48,6 +48,14 @@ def _take(counter: dict, key: str, rate: float) -> bool:
     return False
 
 
+def sdk_urls(api_url: str) -> tuple[str, str]:
+    """Where the SDK reads flags and sends events. Flagsmith Cloud uses its own edge and events hosts; self-hosted
+    serves both from the API."""
+    if api_url.rstrip("/") == "https://api.flagsmith.com":
+        return "https://edge.api.flagsmith.com/api/v1/", "https://events.api.flagsmith.com/"
+    return f"{api_url}/api/v1/", f"{api_url}/api/"
+
+
 def send(api_url: str, env_key: str, flag: str, n: int, data_dir: Path, workers: int = 32) -> dict:
     """Send n new identities for one scenario. Returns what was sent per arm and how long it took."""
     # One send at a time: overlapping sends would reuse identity keys, and Flagsmith would quarantine them.
@@ -58,8 +66,9 @@ def send(api_url: str, env_key: str, flag: str, n: int, data_dir: Path, workers:
 def _send(api_url: str, env_key: str, flag: str, n: int, data_dir: Path, workers: int) -> dict:
     scenario = SCENARIOS[flag]
     started = time.time()
-    client = Flagsmith(environment_key=env_key, api_url=f"{api_url}/api/v1/", enable_events=True,
-                       event_processor_config=EventProcessorConfig(events_api_url=f"{api_url}/api/",
+    flags_url, events_url = sdk_urls(api_url)
+    client = Flagsmith(environment_key=env_key, api_url=flags_url, enable_events=True,
+                       event_processor_config=EventProcessorConfig(events_api_url=events_url,
                                                                    max_buffer_items=5000, flush_interval_seconds=1))
     env_state = load_state(data_dir, env_key)
     st = env_state.setdefault(flag, {"next_index": 0, "counters": {}})

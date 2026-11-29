@@ -14,6 +14,7 @@ Every number the README, the console copy or the demo script states, and where i
 | Final `srm_p_value` after completion | `null` in four runs (0.933, 0.812, 0.914 while running; 0.971 in the live demo) | f3 and f4 logs; spike/verify_v2295_log.txt; evidence/run-checkout_cta-p4.md |
 | Results after completion, no refresh | unchanged `as_of`, `is_final: false` at 5 s and 60 s | spike/repro/logs/f4_complete_does_not_compute.txt |
 | Non-cohort identities, 50% rollout | 201 / 59 / 40 of 300 with zeroed defaults; 110 / 100 / 90 after restore | spike/repro/logs/f5_weight_restore_outside_cohort.txt |
+| Setup check's fix on `signup_form`, Flagsmith Cloud | `srm_p_value` null before; 0.658 after | evidence/cloud/signup_form-before.json, signup_form-after.json |
 | Setup check's fix on `signup_form` | `srm_p_value` null before; 0.8003 on the next results after the command | evidence/setup-fix-signup_form.md |
 | A reset where Flagsmith's own bucketing failed SRM | search_ranking 341 / 259 of 600, `srm_p_value` 0.00082 | docs/SPIKE.md (observed during a smoke-test reset) |
 
@@ -24,6 +25,9 @@ Every number the README, the console copy or the demo script states, and where i
 | Approve to completion confirmed by reading Flagsmith back | 0.621 s (one run) | evidence/run-checkout_cta-p4.md |
 | Approve to cleanup branch pushed and PR opened on GitHub | 7.914 s (one run, gavel-demo-storefront#2) | evidence/run-checkout_cta-p4.md |
 | GitHub `/approve` comment picked up to completion confirmed | 2.086 s (one run) | evidence/run-checkout_cta-p6.md |
+| Flagsmith Cloud: approve to completion confirmed | 2.528 s (one run) | evidence/cloud/run-checkout_cta-p1.md |
+| Flagsmith Cloud: approve to PR opened | 11.690 s (one run, gavel-demo-storefront#9) | evidence/cloud/run-checkout_cta-p1.md |
+| Flagsmith Cloud: new identities served the winner after completion | 40 of 40 got `bold` | docs/VERIFICATION.md, Flagsmith Cloud |
 | GitHub `/approve` comment picked up to PR opened | 11.095 s (one run, gavel-demo-storefront#5) | evidence/run-checkout_cta-p6.md |
 | Demo reset (`scripts/reset-demo.sh`) | 65 s on one timed run (`time bash scripts/reset-demo.sh`), 97 s on a later one (the seed's own printout); it varies by run | this file; seed output |
 | Manual routine, by hand in Flagsmith's UI | not yet measured: the owner times one run (n = 1) | docs/DEMO.md, "The manual routine" |

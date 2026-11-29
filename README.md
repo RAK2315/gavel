@@ -10,6 +10,8 @@ All traffic in the demo is simulated: synthetic identities sent through the offi
 
 **Judges, try it without any setup:** `make judge` (or `bash scripts/judge.sh`) runs the unit tests and opens the console on a recorded real run. It needs only uv and Node: no Docker, no Flagsmith account, no keys. The top bar says "Replay of a recorded run: not live" the whole time. Every call GAVEL makes, and where its real response is recorded, is listed in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
+**Runs on Flagsmith Cloud as well as self-hosted.** The same code ran against api.flagsmith.com: it refused the weights-at-0 experiment, the fix it showed brought the split check back, and an approved ship completed on Cloud, which then served the winner to 40 of 40 new identities ([docs/VERIFICATION.md, Flagsmith Cloud](docs/VERIFICATION.md#flagsmith-cloud)).
+
 ## The problem it catches
 
 Flagsmith 2.295 ends an experiment with a rollout decision: control, a variant, or off. Its completion dialog pre-selects the leading variant ([PR #9021](https://github.com/Flagsmith/flagsmith/pull/9021)).
@@ -196,7 +198,7 @@ More detail per component: `docs/HOW-IT-WORKS.md`. Decision record: `docs/ADR-00
 - No authentication on the console. Anyone with it can approve; the typed approver name is recorded in the append-only decision log. The GitHub path is the one with a verified identity: only listed GitHub logins can approve there.
 - One environment at a time, the demo one. GAVEL does not create experiments or reweight them mid-run.
 - Without `DEMO_APP_REMOTE` the cleanup step runs no git: it writes the diff to `data/cleanup-patches/` and the console labels it "not pushed". With it set, GAVEL clones the demo repo, pushes a branch and `gh pr create` opens a real PR.
-- Tested against self-hosted Flagsmith 2.295.2 (Experimentation is beta). The behaviours above may change in later releases.
+- Tested against self-hosted Flagsmith 2.295.2, and once end to end on Flagsmith Cloud (free plan). Experimentation is beta; the behaviours above may change in later releases.
 
 ## Tests
 

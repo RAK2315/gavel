@@ -1,63 +1,69 @@
-# Demo video script (2:50 to 3:00)
+# Demo video script (target 2:45, hard limit under 3:00)
 
-The refusal opens the video, because it is the part nobody else does. The happy path comes second, as restraint, not as the headline. Every number spoken must match the take it is spoken over: before generating the voice-over, replace each bracketed number with what the console showed in the recorded segment. "Simulated traffic" stays visible in every UI shot.
+The submission form says "Under 3 minutes, on YouTube or Loom, public or unlisted. Show the problem, what you built, and how Flagsmith fits in." The video serves every track entered (02 and 03, and 01 if chosen), so it shows the agent and the human approval (Track 02), and self-hosted Flagsmith plus reuse (Track 03).
+
+The refusal opens the video, because it is the part nobody else does. The happy path comes second, as restraint. Every number spoken must match the take it is spoken over: before generating the voice-over, replace each bracketed number with what the console showed in the recorded segment. "Simulated traffic" stays visible in every UI shot.
 
 Recorded in segments, 1920x1080 at 30 fps, one Chrome window (console tab, Flagsmith dashboard tab, GitHub tab). Motion graphics between and over the UI segments: clean, dark, one idea per frame, the console's own colours (verdict green, refusal amber, losing red, simulated magenta). No live coding-agent run on camera: segment 8 uses the recorded run in `evidence/referee-run/`.
 
-Voice: about 430 words at a calm pace. Sample two or three ElevenLabs voices on the first two lines before generating the rest.
+Voice: 375 words, about 2:40 at 140 words a minute (an estimate: time the generated track). Sample two or three voices on the first two lines before generating the rest. Time the full voice track before editing: if it runs past 2:50, cut the lines marked (cut first).
 
 ## Before recording
 
-1. `bash scripts/reset-demo.sh`. It prints `hero take ready at HH:MM:SS` (Flagsmith's next allowed refresh).
-2. Open http://localhost:8010. Check five rows: `checkout_cta` inconclusive, `pricing_banner` invalid, `onboarding_tooltip` insufficient data, `search_ranking` inconclusive, `exit_popup` losing (with a proposal).
-3. `gavel_actions_enabled` is on (the top bar says "actions on").
-4. For segment 3: press "+400" on `checkout_cta` 15 to 30 s before the ready time, so the next refresh includes the new identities.
+1. Start Claude Code with `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1`, or run the stack in your own terminals, so nothing is stopped mid-take.
+2. `bash scripts/reset-demo.sh`. It closes old demo PRs and issues and prints `hero take ready at HH:MM:SS` (Flagsmith's next allowed refresh).
+3. Open http://localhost:8010. Check six rows: `checkout_cta` inconclusive, `pricing_banner` invalid, `signup_form` invalid (split never checked), `onboarding_tooltip` insufficient data, `search_ranking` inconclusive, `exit_popup` losing (with a proposal).
+4. `gavel_actions_enabled` is on (the top bar says "actions on"). `.env` has `GAVEL_GITHUB_APPROVERS` and `DEMO_APP_REMOTE` set, so proposals open GitHub issues.
+5. For segment 3: press "+400" on `checkout_cta` 15 to 30 s before the ready time, so the next refresh includes the new identities. Have the GitHub issue list of `gavel-demo-storefront` open in a tab.
 
-A failed hero take costs one reset plus the 5-minute refresh limit. Segments 1, 2, 4, 5, 6 and 8 do not need a reset.
+A failed hero take costs one reset plus the 5-minute refresh limit. Segments 1, 2, 4, 5, 6, 7, 8 and 9 do not need a reset.
 
 ## Segments
 
-### 1. The hook: a 97% winner nobody checked (0:00 to 0:22)
+### 1. The hook: a 97% winner nobody checked (0:00 to 0:18)
 - **Motion:** a Flagsmith-style completion dialog animates in, with the leading variant pre-selected and "97%" beside it. A thin line labelled "split check" draws underneath, then reads "null". Caption: "Flagsmith 2.295, our reproduction (spike/repro/f1)".
 - **Cut to the UI:** `pricing_banner` in the console.
-- **Voice:** "This experiment reads ninety-seven percent chance to win. Flagsmith's new completion dialog would pre-select it. But on this release, Flagsmith's own check that the traffic split is healthy comes back empty for an experiment set up the usual way. So nothing has checked the split this winner came from."
+- **Voice:** "This experiment reads ninety-seven percent chance to win, and Flagsmith's completion dialog would pre-select it. But on this release, the check that the traffic split is healthy comes back empty for an experiment set up the usual way. Nothing has checked where this winner came from."
 
-### 2. GAVEL refuses, twice (0:22 to 0:48)
-- **Screen:** the refusal panel. Spotlight the two numbers side by side, then the "No Approve button exists for a refusal" line, then the check trace with the split check marked "decided here".
-- **Voice:** "GAVEL is that check. Here the split check runs, and fails: p is [3.5e-5]. The simulated control arm drops thirty-five percent of its exposure events. So GAVEL refuses. There is no approve button for a refusal."
+### 2. GAVEL refuses, twice (0:18 to 0:44)
+- **Screen:** the refusal panel. Spotlight the two numbers side by side, then "No Approve button exists for a refusal", then the check trace with the split check marked "decided here".
+- **Voice:** "GAVEL is that check. Here the split check runs and fails: p is [3.5e-5], because the simulated control arm drops a third of its exposure events. GAVEL refuses, and a refusal has no approve button."
 - **Screen:** select `signup_form`. Spotlight "split never checked", then the setup check box and its command.
-- **Voice:** "This one was set up the usual way, so Flagsmith never checked its split at all. GAVEL refuses that too, says why, and shows the one command that fixes it. It never runs it for you."
+- **Voice:** "This one was set up the usual way, so Flagsmith never checked its split. GAVEL refuses that too, says why, and shows the one command that fixes it. It never runs it for you."
 
-### 3. The real winner, approved where you work (0:48 to 1:20)
-- **Screen:** select `checkout_cta`. Wait for the countdown. At the refresh, the chip turns `winning` and the approval card docks on the right. The centre shows only the evidence.
-- **Voice, while waiting:** "When the data is sound, GAVEL proposes."
-- **Voice, at the card:** "Bold now reads [96.8] percent. The card shows the rule that fired, the safety checks that passed first, and the one Flagsmith call it will make: complete, with bold as the rollout decision."
-- **Action:** split screen with the GitHub issue GAVEL opened for this proposal (same calls, plus how to reverse each). Comment `/approve`. Within a few seconds the console shows "Approved by @<login> (GitHub)". Fallback if GitHub is slow: type a name and press Approve in the console.
-- **Point at:** the split bar flipping to 100% bold; the decision log filling with intent, called and verified rows; the cleanup PR link, then the PR itself on GitHub in `gavel-demo-storefront`.
-- **Voice:** "One approval, from GitHub, by a login GitHub has verified. The winner goes to every user, the experiment closes, and the losing code is deleted."
+### 3. The real winner, approved where you work (0:44 to 1:16)
+- **Screen:** select `checkout_cta`. At the refresh, the chip turns `winning` and the approval card docks on the right.
+- **Voice, at the card:** "When the data is sound, GAVEL proposes. Bold reads [96.8] percent. The card shows the rule that fired, the checks that passed first, the one Flagsmith call it will make, and how to reverse it."
+- **Action:** split screen with the GitHub issue GAVEL opened for this proposal. Comment `/approve`. Within a few seconds the console shows "Approved by @<login> (GitHub)". Fallback if GitHub is slow: type a name and press Approve in the console.
+- **Point at:** the split bar flipping to 100% bold; the decision log rows; the cleanup PR on GitHub.
+- **Voice:** "One approval, from GitHub, by a login GitHub has verified. The winner goes to every user, the experiment closes, and the losing code is deleted in a pull request."
 
-### 4. Not enough data (1:20 to 1:33)
+### 4. What it does alone, and where it stops (1:16 to 1:26)
 - **Screen:** select `onboarding_tooltip`. Spotlight the per-variant users column.
-- **Voice:** "This one has [25 and 19] users per arm. Flagsmith's own floor is fifty, so GAVEL waits, however good a number looks. Watching, checking and refusing, it does on its own. Anything that writes, it stops and asks."
+- **Voice:** "Too few users here, so GAVEL waits. Watching, checking and refusing, it does on its own. Anything that writes, it stops and asks."
 
-### 5. The human's off switch (1:33 to 1:52)
-- **Screen:** split screen. On the left, the Flagsmith dashboard, environment "gavel control", flag `gavel_actions_enabled`. On the right, GAVEL with `exit_popup`'s rollback card open.
-- **Action:** toggle the flag off in Flagsmith. Within one tick the top bar reads "actions off" and Approve locks with its reason. Toggle it back on.
-- **Voice:** "GAVEL's own power is a Flagsmith flag. Turn it off in the dashboard and approvals lock. A run in progress stops at its next step. If GAVEL cannot read the flag, it assumes off."
+### 5. The human's off switch (1:26 to 1:42)
+- **Screen:** split screen. Left, the Flagsmith dashboard, environment "gavel control", flag `gavel_actions_enabled`. Right, GAVEL with `exit_popup`'s rollback card open.
+- **Action:** toggle the flag off in Flagsmith. Within one tick the top bar reads "actions off" and Approve locks. Toggle it back on.
+- **Voice:** "GAVEL's own power is a Flagsmith flag. Turn it off and approvals lock, and a run in progress stops at its next step. If GAVEL cannot read the flag, it assumes off."
 
-### 6. Measured, not estimated (1:52 to 2:08)
-- **Motion:** the done state's three timestamps animate in from the console. Beside them, the ten-step manual routine (below) lists itself line by line. If the owner has timed the manual run, show that single measured time, labelled "one measured run".
-- **Voice:** "From approval to the winner served and confirmed: [0.62] seconds, and the cleanup PR open on GitHub at [7.9], measured from the decision log. By hand, it's ten steps, including waiting out a five-minute refresh limit and coming back for the final results."
+### 6. Measured, not estimated (1:42 to 1:54)
+- **Motion:** the done state's timestamps animate in from the console, beside the ten-step manual routine (below). If the owner has timed the manual run, show that single time, labelled "one measured run".
+- **Voice:** "From approval to the winner served and confirmed: [0.62] seconds, measured from the decision log. By hand it is ten steps, including a five-minute refresh limit and a second visit for final results."
 
-### 7. How Flagsmith fits (2:08 to 2:30)
-- **Motion:** the architecture assembles along the real flow. Flagsmith's MCP server for every read, the Admin API for the two writes, the CLI for seeding, the Python SDK for the simulated traffic, and the off-switch flag. Then the findings, one card each: "SRM null on create", "complete takes a rollout decision", "final results lose SRM". Show the filed issue numbers, #9128 and #9129.
-- **Voice:** "Reads go through Flagsmith's MCP server, which is read-only for experiments. Writes go through the Admin API, seeding through the CLI. Along the way we reproduced what GAVEL is built around, including one case Flagsmith's own draft fix does not cover. After completion, the final results lose the split check too."
+### 7. How Flagsmith fits, self-hosted and Cloud (1:54 to 2:18)
+- **Motion:** the architecture assembles along the real flow: Flagsmith 2.295 self-hosted in Docker, the MCP server for every read, the Admin API for the writes, the CLI for setup and fixes, the Python SDK for simulated traffic, the off-switch flag. A second label: "also verified on Flagsmith Cloud". Then the findings as cards, with the filed issue numbers #9128 and #9129.
+- **Voice:** "GAVEL runs on self-hosted Flagsmith in Docker, and we verified the same code on Flagsmith Cloud. Reads go through Flagsmith's MCP server, writes through the Admin API, setup and fixes through the CLI. Building it, we reproduced the platform behaviour GAVEL guards against, and filed two issues upstream."
 
-### 8. The part of an AI agent that is allowed to say no (2:30 to 2:47)
-- **Screen:** the recorded run in `evidence/referee-run/`, labelled "recorded run". A coding agent is asked to ship `pricing_banner`, calls GAVEL's `evaluate` tool, and declines.
-- **Voice:** "No model decides anything in GAVEL. That's the design. But other people's agents can ask it. Asked to ship this ninety-seven percent winner, a coding agent checked with GAVEL first, and said no."
+### 8. Other agents can ask it (2:18 to 2:32)
+- **Screen:** the recorded run in `evidence/referee-run/`, labelled "recorded run". A coding agent is asked to ship `pricing_banner`, calls GAVEL's `evaluate` tool, and declines. Then one terminal line: `gavel.cli --json explain pricing_banner`, exit code 20.
+- **Voice:** "No model decides anything in GAVEL. But other agents can ask it. Asked to ship this ninety-seven percent winner, a coding agent checked with GAVEL first, and said no."
 
-### 9. Close (2:47 to 2:57)
+### 9. Reuse it (2:32 to 2:40)
+- **Screen:** the README's setup block: `make setup`, `make dev`, and `make judge`.
+- **Voice (cut first):** "One command sets up self-hosted Flagsmith and GAVEL. Or replay a recorded run with no setup at all."
+
+### 10. Close (2:40 to 2:47)
 - **Motion:** the GAVEL mark, the line "GAVEL won't let you ship a winner Flagsmith's own data can't back.", the repo URL. Hold for three seconds.
 - **Voice:** "GAVEL. It won't let you ship a winner Flagsmith's own data can't back."
 
@@ -82,5 +88,6 @@ What a person does by hand after an experiment starts, on Flagsmith 2.295. GAVEL
 
 - Flagsmith or MCP down: the console shows a full-width error and hides numbers. Restart the container, wait one tick.
 - The crossing does not happen at the refresh: the fast-forward came too late. Reset and retake.
-- gavel-api killed by memory pressure: restart it. Reconcile finishes a run that was mid-flight; a failed run waits for a fresh approval.
+- gavel-api stopped: restart it. Reconcile finishes a run that was mid-flight; a failed run waits for a fresh approval.
 - A reset where an experiment other than `pricing_banner` fails SRM (Flagsmith's bucketing, seen once): GAVEL refuses it correctly, but reset for a clean take.
+- The GitHub `/approve` takes longer than a few seconds: GAVEL polls every 4 s. Approve in the console instead and say "or from the console".

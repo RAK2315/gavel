@@ -21,4 +21,5 @@ Upgrades after the competitor check:
 - [x] Approve from GitHub: issue per proposal, /approve from listed logins, same gate; real run issue #4, PR #5.
 - [x] CLI: gavel.cli status, explain, approve, log, with --json and exit codes.
 - [x] Judge replay: make judge, recorded frames in evidence/replay/.
+- [x] Flagsmith Cloud check: scripts/seed_cloud.py; refusal, setup-check fix and an approved ship verified on Cloud (evidence/cloud/).
 - [?] Video, plus a GIF at the top of the README (owner records).

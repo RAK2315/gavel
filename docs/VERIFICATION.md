@@ -39,3 +39,17 @@ Everything below was run against self-hosted Flagsmith 2.295.2 (compose pinned b
 - `evidence/setup-fix-signup_form.md`: the setup check's suggested command, run once, brought Flagsmith's SRM check back.
 
 Each is one run, exported from the decision log by `scripts/export_run.py`.
+
+## Flagsmith Cloud
+
+The same GAVEL code, unchanged, also ran against Flagsmith Cloud (api.flagsmith.com, free plan), with Flagsmith's MCP server container pointed at Cloud. `scripts/seed_cloud.py` set up the project; gavel-api ran with the settings it writes to `.env.cloud` (not committed). Evidence is in `evidence/cloud/`.
+
+| What happened on Cloud | Evidence |
+|---|---|
+| Creating an experiment set the flag's default weights to 0, as on self-hosted (finding 1) | seed output: "default weights after start [0.0, 0.0]" |
+| `signup_form`, weights left at 0: every arm above the floors, `srm_p_value` null, GAVEL refused (exit 20) and the setup check showed the fix | `evidence/cloud/signup_form-before.json` |
+| The fix, run with the Flagsmith CLI against Cloud, set `three_fields` to 50%. The next results had `srm_p_value` 0.66 and GAVEL proposed the ship | `evidence/cloud/signup_form-after.json` |
+| `checkout_cta` crossed 95% (bold 96.4%, `srm_p_value` 0.082). Approved with `gavel.cli approve`; `complete/` returned 200 and the read-back confirmed it at +2.528 s; the cleanup PR opened at +11.690 s | `evidence/cloud/run-checkout_cta-p1.md`, [gavel-demo-storefront#9](https://github.com/RAK2315/gavel-demo-storefront/pull/9) |
+| Afterwards, Flagsmith Cloud served `bold` to 40 of 40 new identities through the edge API | read with the Flagsmith Python SDK after the run (not saved to a file) |
+
+One difference from self-hosted: Cloud environments use v2 feature versioning, so environment defaults cannot be edited with a `PUT` to the feature state ("Use the environment feature version endpoint instead"). The seed publishes a version instead. GAVEL's own calls were unaffected: its one write is `complete/`, and the fix and undo commands it shows go through the Flagsmith CLI, which handled v2 versioning in this run.
